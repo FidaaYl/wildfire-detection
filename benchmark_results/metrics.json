@@ -1,0 +1,13 @@
+{
+  "device": "NVIDIA GeForce GTX 1650",
+  "precision": 0.5566,
+  "recall": 0.4621,
+  "f1_score": 0.5049,
+  "map50": 0.489,
+  "map50_95": 0.2096,
+  "latency_ms": 11.91,
+  "throughput_fps": 84.0,
+  "distractor_fpr": 0.0,
+  "calibrated_conf_threshold": 0.18,
+  "calibrated_iou_threshold": 0.45
+}

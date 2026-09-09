@@ -1,4 +1,4 @@
-﻿# Python virtual environment
+﻿# Python virtual environment (can be reinstalled via pip install -r requirements.txt)
 .venv/
 env/
 venv/
@@ -12,12 +12,11 @@ __pycache__/
 .cache/
 .temp/
 
-# Large datasets & raw data (use scripts/01_download_dataset.py to download)
-data/
-
-# Training run logs & checkpoints
-runs/
-benchmark_results/
+# Large raw external datasets (download via python scripts/01_download_dataset.py)
+data/raw/
+data/prepared/
+data/pip-cache/
+data/cache/
 
 # Distribution & builds
 dist/
