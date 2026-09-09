@@ -1,0 +1,142 @@
+[
+  {
+    "incident_id": "INC-001",
+    "latitude": 37.775926,
+    "longitude": -122.418763,
+    "state": "POSSIBLE_SMOKE",
+    "reporting_uavs": [
+      "UAV-01"
+    ],
+    "multi_view_verified": false,
+    "fused_confidence": 0.3323,
+    "total_observations": 1,
+    "first_detected": 0.2,
+    "last_updated": 0.2
+  },
+  {
+    "incident_id": "INC-002",
+    "latitude": 37.775926,
+    "longitude": -122.411944,
+    "state": "POSSIBLE_SMOKE",
+    "reporting_uavs": [
+      "UAV-02"
+    ],
+    "multi_view_verified": false,
+    "fused_confidence": 0.3323,
+    "total_observations": 1,
+    "first_detected": 0.2,
+    "last_updated": 0.2
+  },
+  {
+    "incident_id": "INC-003",
+    "latitude": 37.778261,
+    "longitude": -122.41485,
+    "state": "POSSIBLE_SMOKE",
+    "reporting_uavs": [
+      "UAV-03"
+    ],
+    "multi_view_verified": false,
+    "fused_confidence": 0.3323,
+    "total_observations": 1,
+    "first_detected": 0.2,
+    "last_updated": 0.2
+  },
+  {
+    "incident_id": "INC-004",
+    "latitude": 37.77802,
+    "longitude": -122.416616,
+    "state": "POSSIBLE_SMOKE",
+    "reporting_uavs": [
+      "UAV-01"
+    ],
+    "multi_view_verified": false,
+    "fused_confidence": 0.3323,
+    "total_observations": 1,
+    "first_detected": 0.4,
+    "last_updated": 0.4
+  },
+  {
+    "incident_id": "INC-005",
+    "latitude": 37.778548,
+    "longitude": -122.411154,
+    "state": "POSSIBLE_SMOKE",
+    "reporting_uavs": [
+      "UAV-02"
+    ],
+    "multi_view_verified": false,
+    "fused_confidence": 0.3323,
+    "total_observations": 1,
+    "first_detected": 0.4,
+    "last_updated": 0.4
+  },
+  {
+    "incident_id": "INC-006",
+    "latitude": 37.776233,
+    "longitude": -122.415742,
+    "state": "POSSIBLE_SMOKE",
+    "reporting_uavs": [
+      "UAV-03"
+    ],
+    "multi_view_verified": false,
+    "fused_confidence": 0.3323,
+    "total_observations": 2,
+    "first_detected": 0.4,
+    "last_updated": 0.6
+  },
+  {
+    "incident_id": "INC-007",
+    "latitude": 37.777632,
+    "longitude": -122.416041,
+    "state": "POSSIBLE_SMOKE",
+    "reporting_uavs": [
+      "UAV-01"
+    ],
+    "multi_view_verified": false,
+    "fused_confidence": 0.3323,
+    "total_observations": 1,
+    "first_detected": 0.6,
+    "last_updated": 0.6
+  },
+  {
+    "incident_id": "INC-008",
+    "latitude": 37.778674,
+    "longitude": -122.411898,
+    "state": "POSSIBLE_SMOKE",
+    "reporting_uavs": [
+      "UAV-02"
+    ],
+    "multi_view_verified": false,
+    "fused_confidence": 0.3323,
+    "total_observations": 1,
+    "first_detected": 0.6,
+    "last_updated": 0.6
+  },
+  {
+    "incident_id": "INC-009",
+    "latitude": 37.777175,
+    "longitude": -122.415558,
+    "state": "POSSIBLE_SMOKE",
+    "reporting_uavs": [
+      "UAV-01"
+    ],
+    "multi_view_verified": false,
+    "fused_confidence": 0.3323,
+    "total_observations": 1,
+    "first_detected": 0.8,
+    "last_updated": 0.8
+  },
+  {
+    "incident_id": "INC-010",
+    "latitude": 37.778701,
+    "longitude": -122.412657,
+    "state": "POSSIBLE_SMOKE",
+    "reporting_uavs": [
+      "UAV-02"
+    ],
+    "multi_view_verified": false,
+    "fused_confidence": 0.3323,
+    "total_observations": 1,
+    "first_detected": 0.8,
+    "last_updated": 0.8
+  }
+]

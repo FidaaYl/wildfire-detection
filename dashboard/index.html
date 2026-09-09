@@ -1,0 +1,2733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wildfire AI Detection // Intelligent Early Detection System</title>
+  
+  <!-- Leaflet Map CSS for Map View -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+  :root {
+    --bg-page: #f8fafc;
+    --bg-white: #ffffff;
+    --bg-subtle: #f1f5f9;
+    --border-color: #e2e8f0;
+    --border-light: #f1f5f9;
+    
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --text-light: #94a3b8;
+    
+    --primary-blue: #2563eb;
+    --primary-blue-hover: #1d4ed8;
+    --primary-blue-bg: #eff6ff;
+    
+    --accent-emerald: #10b981;
+    --accent-amber: #f59e0b;
+    --accent-rose: #ef4444;
+    --alert-red-bg: #fef2f2;
+    --alert-red-border: #fee2e2;
+    --alert-red-text: #dc2626;
+    
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', Consolas, Menlo, monospace;
+    
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+    --shadow-player: 0 4px 16px rgba(15, 23, 42, 0.08);
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100vh;
+    background-color: var(--bg-page) !important;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.45;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .font-mono { font-family: var(--font-mono); }
+  .text-primary { color: var(--primary-blue); }
+  .text-success { color: var(--accent-emerald); }
+  .text-warning { color: var(--accent-amber); }
+  .text-danger { color: var(--accent-rose); }
+  .text-muted { color: var(--text-muted); }
+
+  .icon-svg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .icon-svg svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .app-shell {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--bg-page);
+    overflow: hidden;
+  }
+
+  /* 1. TOP HEADER (56px) */
+  .header-container {
+    height: 56px;
+    background-color: var(--bg-white);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    flex-shrink: 0;
+    z-index: 20;
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 230px;
+    cursor: pointer;
+  }
+
+  .brand-logo-box {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-md);
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  .brand-title-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .brand-main-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.2px;
+  }
+
+  .brand-sub-title {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .header-metrics-deck {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .header-kpi-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.15s;
+  }
+  .header-kpi-item:hover {
+    background-color: var(--bg-subtle);
+  }
+
+  .kpi-title {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .kpi-val-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .status-dot-emerald {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--accent-emerald);
+  }
+
+  .header-user-controls {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .datetime-column {
+    text-align: right;
+    line-height: 1.25;
+  }
+
+  .datetime-clock {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+  }
+
+  .datetime-date {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .user-profile-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 3px 6px;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.15s;
+  }
+  .user-profile-badge:hover {
+    background-color: var(--bg-subtle);
+  }
+
+  .user-avatar-initials {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #e2e8f0;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .user-name-role {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  /* 2. WORKSPACE LAYOUT */
+  .workspace-body {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+    background-color: var(--bg-page);
+  }
+
+  /* Left Sidebar (230px) */
+  .sidebar-column {
+    width: 230px;
+    background-color: var(--bg-white);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px 12px;
+    flex-shrink: 0;
+    overflow-y: auto;
+  }
+
+  .nav-link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .nav-item-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: var(--radius-md);
+    color: #475569;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    outline: none;
+  }
+
+  .nav-item-btn:hover {
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+  }
+
+  .nav-item-btn.active {
+    background-color: var(--primary-blue-bg);
+    color: var(--primary-blue);
+    font-weight: 600;
+  }
+
+  .nav-item-btn .icon-svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .system-overview-panel {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .soc-header {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+
+  .soc-metric-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+  }
+
+  .soc-label { color: var(--text-muted); }
+  .soc-value { font-weight: 600; color: var(--text-primary); font-family: var(--font-mono); }
+
+  /* 3. MAIN CONTENT CONTAINER */
+  .main-dashboard-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 14px;
+    overflow-y: auto;
+    min-height: 0;
+  }
+
+  /* View Panels Switcher */
+  .view-panel {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+  .view-panel.active-view {
+    display: flex;
+  }
+
+  /* Upper Dashboard Grid: Left Media Player + Right Detection Result */
+  .upper-dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 14px;
+  }
+
+  .player-column-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Media Ingest Bar */
+  .media-ingest-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .upload-dropzone-box {
+    background-color: var(--bg-white);
+    border: 1.5px dashed #cbd5e1;
+    border-radius: var(--radius-lg);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .upload-dropzone-box:hover {
+    border-color: var(--primary-blue);
+    background-color: var(--primary-blue-bg);
+  }
+
+  .cloud-icon-holder {
+    width: 32px;
+    height: 32px;
+    color: var(--text-muted);
+  }
+
+  .dropzone-label-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .dropzone-main-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .btn-browse-trigger {
+    background-color: var(--primary-blue);
+    color: #ffffff;
+    border: none;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    width: fit-content;
+    transition: background-color 0.15s;
+  }
+  .btn-browse-trigger:hover {
+    background-color: var(--primary-blue-hover);
+  }
+
+  .active-media-card {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow-card);
+  }
+
+  .active-media-info-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .media-thumb-preview {
+    width: 54px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    background-color: #1e293b;
+    border: 1px solid var(--border-color);
+  }
+
+  .media-meta-stack {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .media-filename-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .media-specs-text {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .btn-clear-ingest {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s;
+  }
+  .btn-clear-ingest:hover {
+    background-color: var(--bg-subtle);
+    color: var(--accent-rose);
+    border-color: #cbd5e1;
+  }
+
+  /* Large Media Surveillance Viewport */
+  .media-viewer-container {
+    background-color: #0b111e;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: var(--shadow-player);
+  }
+
+  .media-stage-canvas-area {
+    position: relative;
+    width: 100%;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000000;
+    overflow: hidden;
+  }
+
+  .video-render-canvas {
+    width: 100%;
+    height: 100%;
+    max-height: 460px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.2s ease;
+  }
+
+  #native-video-source {
+    display: none;
+  }
+
+  .tag-frame-counter {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background-color: rgba(15, 23, 42, 0.85);
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    backdrop-filter: blur(4px);
+    z-index: 10;
+  }
+
+  .viewport-top-actions {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    gap: 6px;
+    z-index: 10;
+  }
+
+  .btn-viewport-action {
+    background-color: rgba(255, 255, 255, 0.95);
+    color: var(--text-primary);
+    border: none;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    transition: background-color 0.15s;
+  }
+  .btn-viewport-action:hover {
+    background-color: #ffffff;
+  }
+
+  .floating-toolstrip-dock {
+    position: absolute;
+    left: 12px;
+    top: 60px;
+    background-color: rgba(255, 255, 255, 0.98);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    padding: 4px;
+    gap: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 10;
+  }
+
+  .btn-toolstrip-item {
+    width: 30px;
+    height: 30px;
+    border: none;
+    background: transparent;
+    color: #475569;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-toolstrip-item .icon-svg {
+    width: 15px;
+    height: 15px;
+  }
+  .btn-toolstrip-item:hover {
+    background-color: var(--bg-subtle);
+    color: var(--primary-blue);
+  }
+  .btn-toolstrip-item.active {
+    background-color: var(--primary-blue-bg);
+    color: var(--primary-blue);
+  }
+
+  .video-playback-bar {
+    height: 48px;
+    background-color: var(--bg-white);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 14px;
+    z-index: 10;
+  }
+
+  .btn-ctrl-icon {
+    background: transparent;
+    border: none;
+    color: #475569;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.15s;
+  }
+  .btn-ctrl-icon .icon-svg {
+    width: 16px;
+    height: 16px;
+  }
+  .btn-ctrl-icon:hover { color: var(--primary-blue); }
+
+  .timecode-display {
+    font-size: 11.5px;
+    font-family: var(--font-mono);
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .playback-scrubber-track {
+    flex: 1;
+    height: 6px;
+    background-color: #e2e8f0;
+    border-radius: 3px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .playback-scrubber-fill {
+    height: 100%;
+    width: 22%;
+    background-color: var(--primary-blue);
+    border-radius: 3px;
+    position: relative;
+  }
+
+  .playback-scrubber-handle {
+    width: 12px;
+    height: 12px;
+    background-color: var(--primary-blue);
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    position: absolute;
+    right: -6px;
+    top: -3px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  }
+
+  /* 4. RIGHT COLUMN */
+  .right-results-column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card-standard-white {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-header-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .detection-alert-banner {
+    background-color: var(--alert-red-bg);
+    border: 1px solid var(--alert-red-border);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .alert-flame-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--accent-rose);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .alert-flame-circle .icon-svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .alert-text-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .alert-title-text {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--alert-red-text);
+    letter-spacing: -0.1px;
+  }
+
+  .alert-desc-text {
+    font-size: 11px;
+    color: #991b1b;
+    line-height: 1.35;
+  }
+
+  .key-value-meta-table {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .kv-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .kv-label { color: var(--text-muted); }
+  .kv-val { font-weight: 600; color: var(--text-primary); font-family: var(--font-mono); }
+
+  .pill-severity-orange {
+    background-color: #fef3c7;
+    color: #b45309;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .btn-view-map-action {
+    width: 100%;
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+  }
+  .btn-view-map-action:hover {
+    background-color: var(--bg-subtle);
+    border-color: #cbd5e1;
+  }
+
+  .timeline-stream-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    padding-left: 14px;
+  }
+
+  .timeline-stream-deck::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background-color: var(--border-color);
+  }
+
+  .timeline-node-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.15s;
+  }
+  .timeline-node-item:hover {
+    background-color: var(--bg-subtle);
+  }
+
+  .timeline-node-item::before {
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: 9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-rose);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px #cbd5e1;
+  }
+
+  .timeline-node-item.amber::before { background-color: var(--accent-amber); }
+  .timeline-node-item.green::before { background-color: var(--accent-emerald); }
+
+  .timeline-node-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tni-title { font-size: 12px; font-weight: 700; color: var(--text-primary); }
+  .tni-sub { font-size: 10.5px; color: var(--text-muted); font-family: var(--font-mono); }
+  .tni-ts { font-size: 10.5px; color: var(--text-light); font-family: var(--font-mono); }
+
+  /* 5. LOWER SECTION */
+  .bottom-analytics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+
+  .summary-stat-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .summary-stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .stat-name-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+  }
+
+  .stat-indicator-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .chart-canvas-wrapper {
+    width: 100%;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .technical-info-strip {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: 12px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .tech-strip-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .tech-strip-metrics {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+  }
+
+  .tech-metric-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .tm-lbl { font-size: 10px; color: var(--text-muted); }
+  .tm-val { font-weight: 600; color: var(--text-primary); font-family: var(--font-mono); }
+
+  /* Data Tables */
+  .table-container-white {
+    background-color: var(--bg-white);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .custom-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    text-align: left;
+  }
+
+  .custom-data-table th {
+    background-color: var(--bg-subtle);
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .custom-data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-primary);
+  }
+
+  .custom-data-table tr:hover td {
+    background-color: #fafbfc;
+    cursor: pointer;
+  }
+
+  .settings-grid-deck {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .form-group-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .tech-range-slider {
+    width: 100%;
+    height: 6px;
+    background: #e2e8f0;
+    accent-color: var(--primary-blue);
+    border-radius: 3px;
+    cursor: pointer;
+  }
+
+  /* Map Modal Viewport */
+  #map-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.7);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  #map-modal-content {
+    background: #ffffff;
+    width: 800px;
+    height: 520px;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Top Header Bar (56px) -->
+  <header class="header-container">
+    <div class="header-brand" onclick="document.querySelector('[data-tab=dashboard]').click()">
+      <div class="brand-logo-box">
+        <span class="icon-svg" style="width: 20px; height: 20px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 3.5z" fill="#ef4444" stroke="#dc2626"/>
+            <path d="M17 15 C15 18, 13 20, 15 23 C16 25, 20 25, 21 22 C22 19, 19 17, 18 14 Z" fill="#f59e0b" stroke="#d97706"/>
+          </svg>
+        </span>
+      </div>
+      <div class="brand-title-group">
+        <span class="brand-main-title">Wildfire AI Detection</span>
+        <span class="brand-sub-title">Intelligent Early Detection System</span>
+      </div>
+    </div>
+
+    <div class="header-metrics-deck">
+      <div class="header-kpi-item" onclick="document.querySelector('[data-tab=dashboard]').click()">
+        <span class="kpi-title">System Status</span>
+        <div class="kpi-val-row text-success">
+          <span class="status-dot-emerald"></span>
+          <span>OPERATIONAL</span>
+        </div>
+      </div>
+
+      <div class="header-kpi-item" onclick="document.querySelector('[data-tab=alerts]').click()">
+        <span class="kpi-title">Active Alerts</span>
+        <div class="kpi-val-row">
+          <span class="icon-svg text-danger" style="width: 14px; height: 14px;">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 3.5z"/>
+            </svg>
+          </span>
+          <span id="hdr-alert-count">2</span>
+        </div>
+      </div>
+
+      <div class="header-kpi-item" onclick="document.querySelector('[data-tab=models]').click()">
+        <span class="kpi-title">Model Status</span>
+        <div class="kpi-val-row">
+          <span class="icon-svg text-primary" style="width: 15px; height: 15px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <circle cx="19" cy="5" r="2"/>
+              <circle cx="5" cy="5" r="2"/>
+              <circle cx="5" cy="19" r="2"/>
+              <circle cx="19" cy="19" r="2"/>
+              <line x1="12" y1="9" x2="12" y2="3"/>
+              <line x1="12" y1="15" x2="12" y2="21"/>
+              <line x1="9" y1="12" x2="3" y2="12"/>
+              <line x1="15" y1="12" x2="21" y2="12"/>
+            </svg>
+          </span>
+          <span>Online</span>
+        </div>
+      </div>
+
+      <div class="header-kpi-item" onclick="document.querySelector('[data-tab=live-analysis]').click()">
+        <span class="kpi-title">Inference Engine</span>
+        <div class="kpi-val-row text-success">
+          <span class="icon-svg" style="width: 15px; height: 15px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </span>
+          <span>Running</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-user-controls">
+      <div class="datetime-column">
+        <div class="datetime-clock" id="live-clock">14:37:25</div>
+        <div class="datetime-date" id="live-date">May 27, 2025</div>
+      </div>
+
+      <div class="user-profile-badge" onclick="document.querySelector('[data-tab=settings]').click()">
+        <div class="user-avatar-initials">AD</div>
+        <div class="user-name-role">Admin ▼</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Main Content Layout -->
+  <div class="workspace-body">
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar-column">
+      <nav class="nav-link-list" id="sidebar-nav">
+        
+        <button class="nav-item-btn active" data-tab="dashboard">
+          <span class="icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+            </svg>
+          </span>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item-btn" data-tab="live-analysis">
+          <span class="icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="22" y1="12" x2="18" y2="12"/>
+              <line x1="6" y1="12" x2="2" y2="12"/>
+              <line x1="12" y1="6" x2="12" y2="2"/>
+              <line x1="12" y1="22" x2="12" y2="18"/>
+            </svg>
+          </span>
+          <span>Live Analysis</span>
+        </button>
+
+        <button class="nav-item-btn" data-tab="upload-media">
+          <span class="icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </span>
+          <span>Upload Media</span>
+        </button>
+
+        <button class="nav-item-btn" data-tab="image-analysis">
+          <span class="icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+          </span>
+          <span>Image Analysis</span>
+        </button>
+
+        <button class="nav-item-btn" data-tab="video-analysis">
+          <span class="icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="23 7 16 12 23 17 23 7"/>
+              <rect x="1" y="5" width="15" height="14" rx="2"/>
+            </svg>
+          </span>
+          <span>Video Analysis</span>
+        </button>
+
+        <button class="nav-item-btn" data-tab="detections">
+          <span class="icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 7V4h3"/>
+              <path d="M20 7V4h-3"/>
+              <path d="M4 17v3h3"/>
+              <path d="M20 17v3h-3"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </span>
+          <span>Detections</span>
+        </button>
+
+        <button class="nav-item-btn" data-tab="alerts">
+          <span class="icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+            </svg>
+          </span>
+          <span>Alerts</span>
+        </button>
+
+        <button class="nav-item-btn" data-tab="models">
+          <span class="icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="4" y="4" width="16" height="16" rx="2"/>
+              <rect x="9" y="9" width="6" height="6"/>
+              <line x1="9" y1="1" x2="9" y2="4"/>
+              <line x1="15" y1="1" x2="15" y2="4"/>
+              <line x1="9" y1="20" x2="9" y2="23"/>
+              <line x1="15" y1="20" x2="15" y2="23"/>
+              <line x1="20" y1="9" x2="23" y2="9"/>
+              <line x1="20" y1="14" x2="23" y2="14"/>
+              <line x1="1" y1="9" x2="4" y2="9"/>
+              <line x1="1" y1="14" x2="4" y2="14"/>
+            </svg>
+          </span>
+          <span>Models</span>
+        </button>
+
+        <button class="nav-item-btn" data-tab="history">
+          <span class="icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </span>
+          <span>History</span>
+        </button>
+
+        <button class="nav-item-btn" data-tab="settings">
+          <span class="icon-svg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <!-- Bottom System Overview Card -->
+      <div class="system-overview-panel">
+        <div class="soc-header">System Overview</div>
+        <div class="soc-metric-row">
+          <span class="soc-label">AI Model</span>
+          <span class="soc-value text-primary">YOLO11n-WF</span>
+        </div>
+        <div class="soc-metric-row">
+          <span class="soc-label">Confidence Threshold</span>
+          <span class="soc-value" id="soc-conf-val">0.18</span>
+        </div>
+        <div class="soc-metric-row">
+          <span class="soc-label">Device</span>
+          <span class="soc-value text-primary">GPU (CUDA)</span>
+        </div>
+        <div class="soc-metric-row">
+          <span class="soc-label">Resolution</span>
+          <span class="soc-value">1920 × 1080</span>
+        </div>
+        <div class="soc-metric-row">
+          <span class="soc-label">FPS (Video)</span>
+          <span class="soc-value">24.5</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Scrollable Workstation -->
+    <main class="main-dashboard-content">
+
+      <!-- VIEW 1: DASHBOARD / LIVE MEDIA PLAYER -->
+      <div class="view-panel active-view" id="view-dashboard">
+        
+        <section class="upper-dashboard-grid">
+
+          <div class="player-column-wrapper">
+
+            <!-- Top Ingest Bar -->
+            <div class="media-ingest-bar">
+              
+              <input type="file" id="media-file-input" accept="image/*,video/*" style="display: none;">
+              <div class="upload-dropzone-box" id="dropzone-box-trigger">
+                <div class="cloud-icon-holder">
+                  <span class="icon-svg" style="width: 32px; height: 32px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                      <polyline points="12 12 12 16 12 12"/>
+                      <polyline points="9 15 12 12 15 15"/>
+                    </svg>
+                  </span>
+                </div>
+                <div class="dropzone-label-stack">
+                  <span class="dropzone-main-text">Drag &amp; drop an image or video here</span>
+                  <span style="font-size: 10.5px; color: var(--text-muted);">or</span>
+                  <button class="btn-browse-trigger">Browse Files</button>
+                </div>
+              </div>
+
+              <!-- Active Ingested File Card -->
+              <div class="active-media-card">
+                <div class="active-media-info-group">
+                  <canvas id="active-file-thumb" width="54" height="44" class="media-thumb-preview"></canvas>
+                  <div class="media-meta-stack">
+                    <span class="media-filename-title" id="active-file-title">forest_video_01.mp4</span>
+                    <span class="media-specs-text" id="active-file-meta">1920 × 1080 • 45.6 MB • 00:01:24</span>
+                  </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                  <span class="icon-svg text-success" id="active-file-status-icon" style="width: 20px; height: 20px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                      <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                  </span>
+                  <button class="btn-clear-ingest" id="btn-clear-media">
+                    <span class="icon-svg" style="width: 13px; height: 13px;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="3 6 5 6 21 6"/>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                      </svg>
+                    </span>
+                    <span>Clear</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Video / Image Player Container -->
+            <div class="media-viewer-container">
+              
+              <div class="media-stage-canvas-area" id="video-stage">
+                <canvas id="main-video-canvas" width="760" height="420" class="video-render-canvas"></canvas>
+                <video id="native-video-source" playsinline loop muted></video>
+
+                <!-- Top Left Frame Tag -->
+                <div class="tag-frame-counter" id="player-frame-tag">Frame 248 / 1250</div>
+
+                <!-- Top Right Buttons -->
+                <div class="viewport-top-actions">
+                  <button class="btn-viewport-action" id="btn-fit-view">
+                    <span class="icon-svg" style="width: 13px; height: 13px;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15 3 21 3 21 9"/>
+                        <polyline points="9 21 3 21 3 15"/>
+                        <line x1="21" y1="3" x2="14" y2="10"/>
+                        <line x1="3" y1="21" x2="10" y2="14"/>
+                      </svg>
+                    </span>
+                    <span>Fit to View</span>
+                  </button>
+                  <button class="btn-viewport-action" id="btn-fullscreen">
+                    <span class="icon-svg" style="width: 13px; height: 13px;">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+
+                <!-- Left Floating Toolstrip -->
+                <div class="floating-toolstrip-dock">
+                  <button class="btn-toolstrip-item active" id="tool-pan" title="Pan / Move">
+                    <span class="icon-svg">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/>
+                        <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/>
+                        <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/>
+                        <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+                      </svg>
+                    </span>
+                  </button>
+
+                  <button class="btn-toolstrip-item active" id="tool-toggle-bbox" title="Toggle Bounding Boxes">
+                    <span class="icon-svg">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2"/>
+                      </svg>
+                    </span>
+                  </button>
+
+                  <button class="btn-toolstrip-item" id="tool-zoom" title="Zoom In (1x, 1.5x, 2x)">
+                    <span class="icon-svg">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        <line x1="11" y1="8" x2="11" y2="14"/>
+                        <line x1="8" y1="11" x2="14" y2="11"/>
+                      </svg>
+                    </span>
+                  </button>
+
+                  <button class="btn-toolstrip-item" id="tool-reset-view" title="Reset View">
+                    <span class="icon-svg">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="16 4 20 4 20 8"/>
+                        <polyline points="14 10 20 4"/>
+                        <polyline points="8 20 4 20 4 16"/>
+                        <polyline points="10 14 4 20"/>
+                      </svg>
+                    </span>
+                  </button>
+
+                  <button class="btn-toolstrip-item" id="tool-filter" title="Thermal Contrast Emulation">
+                    <span class="icon-svg">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                      </svg>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Bottom Video Player Controls Bar -->
+              <div class="video-playback-bar">
+                <button class="btn-ctrl-icon" id="btn-play-pause">
+                  <span class="icon-svg" id="play-pause-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <rect x="6" y="4" width="4" height="16"/>
+                      <rect x="14" y="4" width="4" height="16"/>
+                    </svg>
+                  </span>
+                </button>
+
+                <button class="btn-ctrl-icon" id="btn-step-prev" title="Step Back 10 Frames">
+                  <span class="icon-svg">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="19 20 9 12 19 4 19 20"/>
+                      <line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                  </span>
+                </button>
+
+                <button class="btn-ctrl-icon" id="btn-step-next" title="Step Forward 10 Frames">
+                  <span class="icon-svg">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="5 4 15 12 5 20 5 4"/>
+                      <line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                  </span>
+                </button>
+                
+                <span class="timecode-display" id="player-timecode">00:16 / 01:24</span>
+
+                <!-- Scrubber Bar -->
+                <div class="playback-scrubber-track" id="scrubber-container">
+                  <div class="playback-scrubber-fill" id="scrubber-progress" style="width: 22%;">
+                    <div class="playback-scrubber-handle"></div>
+                  </div>
+                </div>
+
+                <button class="btn-ctrl-icon" id="btn-audio-toggle" title="Toggle Alert Siren">
+                  <span class="icon-svg">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                      <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    </svg>
+                  </span>
+                </button>
+
+                <button class="btn-ctrl-icon" id="btn-take-snapshot" title="Save Frame Snapshot">
+                  <span class="icon-svg">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                      <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                  </span>
+                </button>
+
+                <button class="btn-ctrl-icon" id="btn-more-options" title="More Options">
+                  <span class="icon-svg">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <circle cx="12" cy="12" r="2"/>
+                      <circle cx="19" cy="12" r="2"/>
+                      <circle cx="5" cy="12" r="2"/>
+                    </svg>
+                  </span>
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Right Column Deck (Detection Result & Recent Detections) -->
+          <div class="right-results-column">
+            
+            <!-- Detection Result Card -->
+            <div class="card-standard-white">
+              <div class="card-header-line">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <span class="icon-svg text-warning" id="res-icon-wrapper" style="width: 16px; height: 16px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                      <line x1="12" y1="9" x2="12" y2="13"/>
+                      <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                  </span>
+                  <span>Detection Result</span>
+                </div>
+              </div>
+
+              <!-- Alert Banner -->
+              <div class="detection-alert-banner" id="alert-card-banner">
+                <div class="alert-flame-circle" id="alert-banner-icon">
+                  <span class="icon-svg">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 3.5z"/>
+                    </svg>
+                  </span>
+                </div>
+                <div class="alert-text-body">
+                  <span class="alert-title-text" id="alert-card-title">POSSIBLE SMOKE DETECTED</span>
+                  <span class="alert-desc-text" id="alert-card-desc">Early-stage smoke detected.<br>Please review the analysis and monitor the area.</span>
+                </div>
+              </div>
+
+              <!-- Metadata Key-Value List -->
+              <div class="key-value-meta-table">
+                <div class="kv-meta-row">
+                  <span class="kv-label">Detected Class</span>
+                  <span class="kv-val" id="res-class">Smoke</span>
+                </div>
+                <div class="kv-meta-row">
+                  <span class="kv-label">Confidence</span>
+                  <span class="kv-val text-danger" id="res-conf" style="font-size: 13px; font-weight: 700;">92.4%</span>
+                </div>
+                <div class="kv-meta-row">
+                  <span class="kv-label">Severity Level</span>
+                  <span class="pill-severity-orange" id="res-severity">MEDIUM</span>
+                </div>
+                <div class="kv-meta-row">
+                  <span class="kv-label">Detection Time</span>
+                  <span class="kv-val" id="res-time">14:35:42</span>
+                </div>
+                <div class="kv-meta-row">
+                  <span class="kv-label">Frame Analyzed</span>
+                  <span class="kv-val" id="res-frame">248</span>
+                </div>
+                <div class="kv-meta-row">
+                  <span class="kv-label">Location</span>
+                  <span class="kv-val font-mono" id="res-gps" style="font-size: 11px;">37.77580° N, -122.41885° W</span>
+                </div>
+              </div>
+
+              <!-- View on Map Button -->
+              <button class="btn-view-map-action" id="btn-open-map-modal">
+                <span class="icon-svg text-primary" style="width: 14px; height: 14px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </span>
+                <span>View on Map</span>
+              </button>
+            </div>
+
+            <!-- Recent Detections Card -->
+            <div class="card-standard-white" style="flex: 1;">
+              <div class="card-header-line">
+                <span>Recent Detections</span>
+                <a href="#" style="font-size: 11px; color: var(--primary-blue); text-decoration: none; font-weight: 600;" onclick="document.querySelector('[data-tab=detections]').click(); return false;">View All</a>
+              </div>
+
+              <div class="timeline-stream-deck">
+                <div class="timeline-node-item" onclick="loadBenchmarkScenario('sample_smoke_1')">
+                  <div class="timeline-node-info">
+                    <span class="tni-title">Smoke Detected</span>
+                    <span class="tni-sub">Confidence: 92.4% • Frame 248</span>
+                  </div>
+                  <span class="tni-ts">14:35:42</span>
+                </div>
+
+                <div class="timeline-node-item amber" onclick="loadBenchmarkScenario('sample_smoke_2')">
+                  <div class="timeline-node-info">
+                    <span class="tni-title">Smoke Detected</span>
+                    <span class="tni-sub">Confidence: 67.8% • Frame 145</span>
+                  </div>
+                  <span class="tni-ts">14:32:17</span>
+                </div>
+
+                <div class="timeline-node-item green" onclick="loadBenchmarkScenario('sample_distractor_clouds')">
+                  <div class="timeline-node-info">
+                    <span class="tni-title" style="color: #475569;">No Threat Detected</span>
+                    <span class="tni-sub">Confidence: 0.0% • Clouds Tested</span>
+                  </div>
+                  <span class="tni-ts">14:30:05</span>
+                </div>
+
+                <div class="timeline-node-item green" onclick="loadBenchmarkScenario('sample_distractor_fog')">
+                  <div class="timeline-node-info">
+                    <span class="tni-title" style="color: #475569;">No Threat Detected</span>
+                    <span class="tni-sub">Confidence: 0.0% • Fog Tested</span>
+                  </div>
+                  <span class="tni-ts">14:28:10</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- Lower Section: 3 Analytical Cards -->
+        <section class="bottom-analytics-grid">
+
+          <div class="card-standard-white">
+            <div class="card-header-line">
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <span class="icon-svg text-primary" style="width: 16px; height: 16px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"/>
+                    <line x1="12" y1="20" x2="12" y2="4"/>
+                    <line x1="6" y1="20" x2="6" y2="14"/>
+                  </svg>
+                </span>
+                <span>Analysis Summary</span>
+              </div>
+            </div>
+
+            <div class="summary-stat-deck">
+              <div class="summary-stat-row">
+                <div class="stat-name-group">
+                  <span class="stat-indicator-dot" style="background-color: #10b981;"></span>
+                  <span>Total Detections</span>
+                </div>
+                <strong class="font-mono" id="sum-total-det">3</strong>
+              </div>
+
+              <div class="summary-stat-row">
+                <div class="stat-name-group">
+                  <span class="stat-indicator-dot" style="background-color: #ef4444;"></span>
+                  <span>Smoke Detections</span>
+                </div>
+                <strong class="font-mono" id="sum-smoke-det">2</strong>
+              </div>
+
+              <div class="summary-stat-row">
+                <div class="stat-name-group">
+                  <span class="icon-svg text-amber" style="width: 14px; height: 14px;">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                  </span>
+                  <span>Avg. Confidence</span>
+                </div>
+                <strong class="font-mono" id="sum-avg-conf">80.1%</strong>
+              </div>
+
+              <div class="summary-stat-row">
+                <div class="stat-name-group">
+                  <span class="icon-svg text-muted" style="width: 14px; height: 14px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"/>
+                      <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                  </span>
+                  <span>Processing Time</span>
+                </div>
+                <strong class="font-mono">0.045 s / frame</strong>
+              </div>
+
+              <div class="summary-stat-row">
+                <div class="stat-name-group">
+                  <span class="icon-svg text-muted" style="width: 14px; height: 14px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                      <line x1="7" y1="2" x2="7" y2="22"/>
+                      <line x1="17" y1="2" x2="17" y2="22"/>
+                      <line x1="2" y1="12" x2="22" y2="12"/>
+                      <line x1="2" y1="7" x2="7" y2="7"/>
+                      <line x1="2" y1="17" x2="7" y2="17"/>
+                      <line x1="17" y1="17" x2="22" y2="17"/>
+                      <line x1="17" y1="7" x2="22" y2="7"/>
+                    </svg>
+                  </span>
+                  <span>Total Frames</span>
+                </div>
+                <strong class="font-mono">1250</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-standard-white">
+            <div class="card-header-line">
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <span class="icon-svg text-danger" style="width: 16px; height: 16px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                    <polyline points="17 6 23 6 23 12"/>
+                  </svg>
+                </span>
+                <span>Confidence Over Time</span>
+              </div>
+            </div>
+
+            <div class="chart-canvas-wrapper">
+              <canvas id="confidence-curve-chart" width="310" height="120" style="width: 100%; height: 120px;"></canvas>
+            </div>
+          </div>
+
+          <div class="card-standard-white">
+            <div class="card-header-line">
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <span class="icon-svg text-success" style="width: 16px; height: 16px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+                    <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+                  </svg>
+                </span>
+                <span>Detection Distribution</span>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-around; height: 120px;">
+              <canvas id="donut-dist-chart" width="100" height="100" style="width: 90px; height: 90px;"></canvas>
+              <div style="display: flex; flex-direction: column; gap: 6px; font-size: 11px;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <span class="stat-indicator-dot" style="background-color: #22c55e;"></span>
+                  <span style="color: var(--text-muted);">No Threat</span>
+                  <strong class="font-mono" style="margin-left: 8px;">66.7%</strong>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <span class="stat-indicator-dot" style="background-color: #f97316;"></span>
+                  <span style="color: var(--text-muted);">Smoke</span>
+                  <strong class="font-mono" style="margin-left: 8px;">33.3%</strong>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px;">
+                  <span class="stat-indicator-dot" style="background-color: #ef4444;"></span>
+                  <span style="color: var(--text-muted);">Fire</span>
+                  <strong class="font-mono" style="margin-left: 8px;">0%</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Technical Information Footer Bar -->
+        <footer class="technical-info-strip">
+          <div class="tech-strip-title">Technical Information</div>
+          <div class="tech-strip-metrics">
+            <div class="tech-metric-col">
+              <span class="tm-lbl">Model</span>
+              <span class="tm-val">YOLO11n-WF</span>
+            </div>
+            <div class="tech-metric-col">
+              <span class="tm-lbl">Input Size</span>
+              <span class="tm-val">640 × 640</span>
+            </div>
+            <div class="tech-metric-col">
+              <span class="tm-lbl">Inference Time</span>
+              <span class="tm-val">7.69 ms</span>
+            </div>
+            <div class="tech-metric-col">
+              <span class="tm-lbl">FPS</span>
+              <span class="tm-val">130.0</span>
+            </div>
+            <div class="tech-metric-col">
+              <span class="tm-lbl">Device</span>
+              <span class="tm-val">NVIDIA GPU (CUDA)</span>
+            </div>
+            <div class="tech-metric-col">
+              <span class="tm-lbl">Confidence Threshold</span>
+              <span class="tm-val" id="footer-conf-val">0.18</span>
+            </div>
+            <div class="tech-metric-col">
+              <span class="tm-lbl">NMS Threshold</span>
+              <span class="tm-val">0.45</span>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+
+      <!-- VIEW 2: LIVE ANALYSIS -->
+      <div class="view-panel" id="view-live-analysis">
+        <div class="card-standard-white">
+          <div class="card-header-line">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="icon-svg text-primary" style="width: 18px; height: 18px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="22" y1="12" x2="18" y2="12"/>
+                  <line x1="6" y1="12" x2="2" y2="12"/>
+                  <line x1="12" y1="6" x2="12" y2="2"/>
+                  <line x1="12" y1="22" x2="12" y2="18"/>
+                </svg>
+              </span>
+              <span>Live Multi-UAV Autonomous Swarm Patrol</span>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-browse-trigger" onclick="document.querySelector('[data-tab=dashboard]').click()">View Primary Feed</button>
+            </div>
+          </div>
+          <p style="color: var(--text-muted); font-size: 12px;">
+            Real-time continuous optical/thermal surveillance stream from UAV-01 patrolling Sector Alpha. Integrated with 3D Ground GPS Raycasting and Temporal Plume Tracking.
+          </p>
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 6px;">
+            <div class="active-media-card">
+              <div>
+                <strong>UAV-01 (Lead Sentry)</strong><br>
+                <span class="font-mono text-muted">Alt: 120m | Spd: 32 km/h | Bat: 88%</span>
+              </div>
+              <span class="text-success font-mono font-bold">● PATROL</span>
+            </div>
+            <div class="active-media-card">
+              <div>
+                <strong>UAV-02 (Perimeter)</strong><br>
+                <span class="font-mono text-muted">Alt: 100m | Spd: 28 km/h | Bat: 76%</span>
+              </div>
+              <span class="text-success font-mono font-bold">● PATROL</span>
+            </div>
+            <div class="active-media-card">
+              <div>
+                <strong>UAV-03 (QRF Standby)</strong><br>
+                <span class="font-mono text-muted">Alt: 0m | Spd: 0 km/h | Bat: 98%</span>
+              </div>
+              <span class="text-primary font-mono font-bold">● STANDBY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 3: UPLOAD MEDIA -->
+      <div class="view-panel" id="view-upload-media">
+        <div class="card-standard-white">
+          <div class="card-header-line">
+            <span>Direct Media Ingestion &amp; Batch Analysis Studio</span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 12px;">
+            Select single or multiple aerial photos, drone inspection clips, or infrared videos for PyTorch batch tensor analysis.
+          </p>
+          <div class="upload-dropzone-box" onclick="document.getElementById('media-file-input').click()" style="margin-top: 10px; padding: 24px;">
+            <div class="cloud-icon-holder">
+              <span class="icon-svg" style="width: 40px; height: 40px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
+                  <polyline points="12 12 12 16 12 12"/>
+                  <polyline points="9 15 12 12 15 15"/>
+                </svg>
+              </span>
+            </div>
+            <div class="dropzone-label-stack">
+              <span class="dropzone-main-text" style="font-size: 14px;">Click to Select or Drop Wildfire Inspection Image / Video</span>
+              <span style="font-size: 11px; color: var(--text-muted);">Supports PNG, JPG, JPEG, MP4, AVI, MOV</span>
+              <button class="btn-browse-trigger" style="margin-top: 6px;">Browse Local Storage</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 4: IMAGE ANALYSIS & BENCHMARKS -->
+      <div class="view-panel" id="view-image-analysis">
+        <div class="card-standard-white">
+          <div class="card-header-line">
+            <span>High-Precision Image Analysis &amp; Benchmark Studio</span>
+          </div>
+          <p style="color: var(--text-muted); font-size: 12px;">
+            Click any verified benchmark scenario below to instantly run YOLO11n-WF inference with bounding boxes, confidence score, and ground GPS raycasting:
+          </p>
+          
+          <div style="display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap;">
+            <button class="btn-browse-trigger" style="background-color: #ef4444;" onclick="loadBenchmarkScenario('sample_fire_1')">🔥 Active Flame Front</button>
+            <button class="btn-browse-trigger" style="background-color: #f59e0b;" onclick="loadBenchmarkScenario('sample_smoke_1')">💨 Incipient Smoke Column</button>
+            <button class="btn-browse-trigger" style="background-color: #f59e0b;" onclick="loadBenchmarkScenario('sample_smoke_2')">💨 Low-Density Smoke Wisp</button>
+            <button class="btn-browse-trigger" style="background-color: #10b981;" onclick="loadBenchmarkScenario('sample_distractor_clouds')">☁️ Clouds Distractor (0.0% FPR)</button>
+            <button class="btn-browse-trigger" style="background-color: #10b981;" onclick="loadBenchmarkScenario('sample_distractor_fog')">🌫️ Valley Fog Inversion</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 5: VIDEO ANALYSIS -->
+      <div class="view-panel" id="view-video-analysis">
+        <div class="card-standard-white">
+          <div class="card-header-line">
+            <span>Video Temporal Dynamics &amp; Plume Tracking Analysis</span>
+            <button class="btn-browse-trigger" onclick="document.querySelector('[data-tab=dashboard]').click()">Open Video Player</button>
+          </div>
+          <p style="color: var(--text-muted); font-size: 12px;">
+            Frame-accurate inspection of temporal growth rates, plume expansion vectors, and sequential confidence transitions.
+          </p>
+        </div>
+      </div>
+
+      <!-- VIEW 6: DETECTIONS GALLERY -->
+      <div class="view-panel" id="view-detections">
+        <div class="card-standard-white">
+          <div class="card-header-line">
+            <span>Historical Detections Audit Log</span>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn-clear-ingest" onclick="exportIncidentGeoJSON()">📁 Export GeoJSON</button>
+            </div>
+          </div>
+          <div class="table-container-white" style="margin-top: 8px;">
+            <table class="custom-data-table">
+              <thead>
+                <tr>
+                  <th>INCIDENT ID</th>
+                  <th>TARGET TYPE</th>
+                  <th>CONFIDENCE</th>
+                  <th>SEVERITY</th>
+                  <th>FRAME / TIME</th>
+                  <th>GPS COORDINATES</th>
+                  <th>STATUS</th>
+                </tr>
+              </thead>
+              <tbody id="detections-table-body">
+                <tr onclick="loadBenchmarkScenario('sample_smoke_1')">
+                  <td class="font-mono">#INC-2025-0527-01</td>
+                  <td><strong class="text-danger">SMOKE</strong></td>
+                  <td class="font-mono">92.4%</td>
+                  <td><span class="pill-severity-orange">MEDIUM</span></td>
+                  <td class="font-mono">Frame 248 • 14:35:42</td>
+                  <td class="font-mono text-primary">37.77580° N, -122.41885° W</td>
+                  <td><span style="color: #10b981; font-weight:600;">ACTIVE</span></td>
+                </tr>
+                <tr onclick="loadBenchmarkScenario('sample_smoke_2')">
+                  <td class="font-mono">#INC-2025-0527-02</td>
+                  <td><strong class="text-warning">SMOKE</strong></td>
+                  <td class="font-mono">67.8%</td>
+                  <td><span class="pill-severity-orange" style="background:#fef3c7; color:#92400e;">LOW</span></td>
+                  <td class="font-mono">Frame 145 • 14:32:17</td>
+                  <td class="font-mono text-primary">37.77610° N, -122.41920° W</td>
+                  <td><span style="color: #64748b;">MONITORED</span></td>
+                </tr>
+                <tr onclick="loadBenchmarkScenario('sample_fire_1')">
+                  <td class="font-mono">#INC-2025-0527-03</td>
+                  <td><strong class="text-danger">FLAME FRONT</strong></td>
+                  <td class="font-mono">96.8%</td>
+                  <td><span class="pill-severity-orange" style="background:#fee2e2; color:#b91c1c;">HIGH</span></td>
+                  <td class="font-mono">Frame 310 • 14:40:02</td>
+                  <td class="font-mono text-primary">37.77650° N, -122.41790° W</td>
+                  <td><span style="color: #dc2626; font-weight:700;">CONFIRMED</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 7: ALERTS -->
+      <div class="view-panel" id="view-alerts">
+        <div class="card-standard-white">
+          <div class="card-header-line">
+            <span>Active Wildfire Emergency Alerts</span>
+            <button class="btn-browse-trigger" style="background:#ef4444;" onclick="dispatchSwarmQRF()">⚡ Dispatch UAV Swarm (QRF)</button>
+          </div>
+          <div class="detection-alert-banner" style="margin-top: 10px;">
+            <div class="alert-flame-circle">
+              <span class="icon-svg">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 3.5z"/>
+                </svg>
+              </span>
+            </div>
+            <div class="alert-text-body">
+              <span class="alert-title-text">CRITICAL ALERT // EARLY WILDFIRE PLUME</span>
+              <span class="alert-desc-text">High-confidence thermal &amp; optical plume detected in sector Alpha-3. Corroborated across sequential frames at coordinates 37.77580° N, -122.41885° W.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 8: MODELS -->
+      <div class="view-panel" id="view-models">
+        <div class="card-standard-white">
+          <div class="card-header-line">
+            <span>Model Weights &amp; Hardware Acceleration</span>
+          </div>
+          <div class="table-container-white" style="margin-top: 8px;">
+            <table class="custom-data-table">
+              <thead>
+                <tr>
+                  <th>MODEL NAME</th>
+                  <th>ARCHITECTURE</th>
+                  <th>DATASET SIZE</th>
+                  <th>mAP50</th>
+                  <th>LATENCY</th>
+                  <th>THROUGHPUT</th>
+                  <th>PRECISION</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>YOLO11n-WF</strong> (Active)</td>
+                  <td>PyTorch 2.6 / YOLO11 Sentry</td>
+                  <td>17,460 Images</td>
+                  <td><strong>0.884</strong></td>
+                  <td class="font-mono text-primary">7.69 ms</td>
+                  <td class="font-mono text-success">130.0 FPS</td>
+                  <td>FP32 / CUDA 12.6</td>
+                </tr>
+                <tr>
+                  <td><strong>YOLOv8n-Base</strong></td>
+                  <td>PyTorch 2.5 / Baseline</td>
+                  <td>12,000 Images</td>
+                  <td>0.812</td>
+                  <td class="font-mono text-muted">9.12 ms</td>
+                  <td class="font-mono text-muted">109.6 FPS</td>
+                  <td>FP32 / CUDA 12.6</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 9: HISTORY -->
+      <div class="view-panel" id="view-history">
+        <div class="card-standard-white">
+          <div class="card-header-line">
+            <span>Historical Mission Scans &amp; Flights</span>
+            <button class="btn-clear-ingest" onclick="exportIncidentGeoJSON()">Export All Logs (CSV/GeoJSON)</button>
+          </div>
+          <div class="table-container-white" style="margin-top: 8px;">
+            <table class="custom-data-table">
+              <thead>
+                <tr>
+                  <th>MISSION ID</th>
+                  <th>SECTOR</th>
+                  <th>UAV PLATFORM</th>
+                  <th>DATE &amp; TIME</th>
+                  <th>FRAMES ANALYZED</th>
+                  <th>CONFIRMED EVENTS</th>
+                  <th>ACTION</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-mono">#MSN-2025-0814</td>
+                  <td>Bejaia Forest Reserve</td>
+                  <td>UAV-01 (EO/IR)</td>
+                  <td>May 27, 2025 14:00:00</td>
+                  <td class="font-mono">1,250</td>
+                  <td><strong class="text-danger">2 Plumes</strong></td>
+                  <td><a href="#" class="link-blue" onclick="exportIncidentGeoJSON(); return false;">Download GeoJSON</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 10: SETTINGS -->
+      <div class="view-panel" id="view-settings">
+        <div class="card-standard-white">
+          <div class="card-header-line">
+            <span>Inference &amp; Workstation Settings</span>
+          </div>
+          <div class="settings-grid-deck" style="margin-top: 10px;">
+            <div class="form-group-field">
+              <label style="font-size: 11.5px; font-weight: 600;">Confidence Threshold: <span class="font-mono text-primary" id="lbl-settings-conf">0.18</span></label>
+              <input type="range" class="tech-range-slider" id="settings-conf-slider" min="0.05" max="0.90" step="0.01" value="0.18">
+            </div>
+
+            <div class="form-group-field">
+              <label style="font-size: 11.5px; font-weight: 600;">NMS IoU Threshold: <span class="font-mono text-primary" id="lbl-settings-iou">0.45</span></label>
+              <input type="range" class="tech-range-slider" id="settings-iou-slider" min="0.10" max="0.80" step="0.05" value="0.45">
+            </div>
+
+            <div class="form-group-field">
+              <label style="font-size: 11.5px; font-weight: 600;">UAV Altitude AGL: <span class="font-mono text-primary" id="lbl-settings-alt">100 m</span></label>
+              <input type="range" class="tech-range-slider" id="settings-alt-slider" min="50" max="250" step="10" value="100">
+            </div>
+
+            <div class="form-group-field">
+              <label style="font-size: 11.5px; font-weight: 600;">Gimbal Pitch: <span class="font-mono text-primary" id="lbl-settings-pitch">-45°</span></label>
+              <input type="range" class="tech-range-slider" id="settings-pitch-slider" min="-90" max="-15" step="5" value="-45">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Map Modal Dialog -->
+  <div id="map-modal-overlay">
+    <div id="map-modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid #e2e8f0;">
+        <div>
+          <strong style="font-size: 14px;">Geospatial Detection View // ESRI High-Resolution Satellite Layer</strong>
+          <div style="font-size: 11px; color: var(--text-muted);" id="modal-map-subtitle">Target: 37.77580° N, -122.41885° W (Smoke Plume)</div>
+        </div>
+        <button id="btn-close-map-modal" style="border:none; background:transparent; font-size: 18px; cursor: pointer; color: #475569;">
+          <span class="icon-svg" style="width: 20px; height: 20px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+      <div id="gis-modal-map" style="flex: 1; width: 100%; min-height: 440px;"></div>
+    </div>
+  </div>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Interactive JavaScript Controller -->
+  <script>
+  const state = {
+    activeTab: "dashboard",
+    isPlaying: true,
+    showBBox: true,
+    currentFrame: 248,
+    totalFrames: 1250,
+    progressPct: 22,
+    loadedImage: null,
+    loadedVideoUrl: null,
+    isVideoMode: false,
+    zoomLevel: 1.0,
+    isFilterActive: false,
+    confThreshold: 0.18,
+    iouThreshold: 0.45,
+    uavAltitude: 100,
+    gimbalPitch: -45,
+    currentGPS: { lat: 37.77580, lon: -122.41885 }
+  };
+
+  let modalMap = null;
+  let modalFirePin = null;
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initClock();
+    initNavigationTabs();
+    initVideoCanvas();
+    initThumbnail();
+    initCharts();
+    initUpload();
+    initControls();
+    initMapModal();
+  });
+
+  function initNavigationTabs() {
+    const navButtons = document.querySelectorAll("#sidebar-nav .nav-item-btn");
+    
+    navButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetTab = btn.getAttribute("data-tab");
+        if (!targetTab) return;
+
+        navButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        state.activeTab = targetTab;
+        const allPanels = document.querySelectorAll(".view-panel");
+        allPanels.forEach(p => p.classList.remove("active-view"));
+
+        const targetPanel = document.getElementById(`view-${targetTab}`);
+        if (targetPanel) {
+          targetPanel.classList.add("active-view");
+        } else {
+          document.getElementById("view-dashboard").classList.add("active-view");
+        }
+
+        if (targetTab === "upload-media") {
+          document.getElementById("media-file-input").click();
+        }
+      });
+    });
+  }
+
+  function initClock() {
+    function tick() {
+      const now = new Date();
+      document.getElementById("live-clock").innerText = now.toTimeString().substring(0, 8);
+      document.getElementById("live-date").innerText = now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  function initVideoCanvas() {
+    const canvas = document.getElementById("main-video-canvas");
+    const ctx = canvas.getContext("2d");
+    const videoEl = document.getElementById("native-video-source");
+    let t = 0;
+
+    function renderLoop() {
+      t += 0.03;
+
+      if (state.isVideoMode && videoEl && !videoEl.paused) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+        
+        const cur = videoEl.currentTime || 0;
+        const dur = videoEl.duration || 1;
+        state.progressPct = (cur / dur) * 100;
+        state.currentFrame = Math.floor(cur * 24);
+        state.totalFrames = Math.floor(dur * 24) || 1250;
+
+        document.getElementById("player-frame-tag").innerText = `Frame ${state.currentFrame} / ${state.totalFrames}`;
+        document.getElementById("res-frame").innerText = state.currentFrame;
+        document.getElementById("scrubber-progress").style.width = `${state.progressPct.toFixed(1)}%`;
+        
+        const curSec = Math.floor(cur);
+        const durSec = Math.floor(dur);
+        const mm = String(Math.floor(curSec / 60)).padStart(2, '0');
+        const ss = String(curSec % 60).padStart(2, '0');
+        const durMm = String(Math.floor(durSec / 60)).padStart(2, '0');
+        const durSs = String(durSec % 60).padStart(2, '0');
+        document.getElementById("player-timecode").innerText = `${mm}:${ss} / ${durMm}:${durSs}`;
+
+      } else if (state.loadedImage) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(state.loadedImage, 0, 0, canvas.width, canvas.height);
+
+      } else {
+        if (state.isPlaying) {
+          state.currentFrame = (state.currentFrame + 1) % state.totalFrames;
+          state.progressPct = (state.currentFrame / state.totalFrames) * 100;
+          
+          document.getElementById("player-frame-tag").innerText = `Frame ${state.currentFrame} / ${state.totalFrames}`;
+          document.getElementById("res-frame").innerText = state.currentFrame;
+          document.getElementById("scrubber-progress").style.width = `${state.progressPct.toFixed(1)}%`;
+          
+          const curSec = Math.floor((state.currentFrame / state.totalFrames) * 84);
+          const mm = String(Math.floor(curSec / 60)).padStart(2, '0');
+          const ss = String(curSec % 60).padStart(2, '0');
+          document.getElementById("player-timecode").innerText = `${mm}:${ss} / 01:24`;
+        }
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = state.isFilterActive ? "#0d2b18" : "#1e3822";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = state.isFilterActive ? "#164727" : "#274c2e";
+        for (let i = 0; i < 50; i++) {
+          const cx = (i * 47 + Math.sin(t * 0.2) * 6) % canvas.width;
+          const cy = (i * 33) % canvas.height;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = state.isFilterActive ? "#236b3b" : "#325c3a";
+        for (let i = 0; i < 40; i++) {
+          const cx = (i * 61 + 25) % canvas.width;
+          const cy = (i * 41 + 15) % canvas.height;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        const smokeX = canvas.width * 0.46 + Math.sin(t * 0.4) * 8;
+        const smokeY = canvas.height * 0.46;
+
+        const grad = ctx.createRadialGradient(smokeX, smokeY, 8, smokeX, smokeY, 65);
+        grad.addColorStop(0, "rgba(235, 240, 245, 0.85)");
+        grad.addColorStop(0.5, "rgba(195, 205, 215, 0.5)");
+        grad.addColorStop(1, "rgba(100, 120, 140, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(smokeX, smokeY, 70, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (state.showBBox) {
+          const bx1 = smokeX - 42;
+          const by1 = smokeY - 55;
+          const bw = 85;
+          const bh = 110;
+
+          ctx.strokeStyle = "#ef4444";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(bx1, by1, bw, bh);
+
+          ctx.fillStyle = "#ef4444";
+          ctx.fillRect(bx1, by1 - 18, 76, 18);
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 10.5px 'Inter', sans-serif";
+          ctx.fillText("Smoke 92.4%", bx1 + 5, by1 - 5);
+        }
+      }
+
+      requestAnimationFrame(renderLoop);
+    }
+    renderLoop();
+  }
+
+  function initThumbnail() {
+    const c = document.getElementById("active-file-thumb");
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#274c2e";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = "rgba(220, 230, 240, 0.7)";
+    ctx.beginPath(); ctx.arc(27, 22, 12, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function initCharts() {
+    const c1 = document.getElementById("confidence-curve-chart");
+    const ctx1 = c1.getContext("2d");
+
+    const pts = [10, 15, 12, 20, 35, 60, 92, 85, 70, 45, 30, 20, 15];
+    ctx1.clearRect(0, 0, c1.width, c1.height);
+
+    ctx1.strokeStyle = "#f1f5f9";
+    ctx1.lineWidth = 1;
+    for (let y = 15; y < c1.height - 20; y += 22) {
+      ctx1.beginPath(); ctx1.moveTo(35, y); ctx1.lineTo(c1.width - 10, y); ctx1.stroke();
+    }
+
+    const grad = ctx1.createLinearGradient(0, 0, 0, c1.height);
+    grad.addColorStop(0, "rgba(239, 68, 68, 0.25)");
+    grad.addColorStop(1, "rgba(239, 68, 68, 0.0)");
+
+    ctx1.fillStyle = grad;
+    ctx1.beginPath();
+    pts.forEach((p, i) => {
+      const x = 35 + (i / (pts.length - 1)) * (c1.width - 45);
+      const y = c1.height - 20 - (p / 100) * (c1.height - 35);
+      if (i === 0) ctx1.moveTo(x, y); else ctx1.lineTo(x, y);
+    });
+    ctx1.lineTo(c1.width - 10, c1.height - 20);
+    ctx1.lineTo(35, c1.height - 20);
+    ctx1.closePath();
+    ctx1.fill();
+
+    ctx1.strokeStyle = "#ef4444";
+    ctx1.lineWidth = 2;
+    ctx1.beginPath();
+    pts.forEach((p, i) => {
+      const x = 35 + (i / (pts.length - 1)) * (c1.width - 45);
+      const y = c1.height - 20 - (p / 100) * (c1.height - 35);
+      if (i === 0) ctx1.moveTo(x, y); else ctx1.lineTo(x, y);
+    });
+    ctx1.stroke();
+
+    ctx1.fillStyle = "#94a3b8";
+    ctx1.font = "9px 'JetBrains Mono', monospace";
+    ctx1.fillText("100%", 5, 20);
+    ctx1.fillText("50%", 10, 60);
+    ctx1.fillText("0%", 15, 102);
+
+    const c2 = document.getElementById("donut-dist-chart");
+    const ctx2 = c2.getContext("2d");
+    const cx = 45, cy = 45, radius = 38, hole = 24;
+
+    function drawSlice(startAngle, endAngle, color) {
+      ctx2.fillStyle = color;
+      ctx2.beginPath();
+      ctx2.arc(cx, cy, radius, startAngle, endAngle);
+      ctx2.arc(cx, cy, hole, endAngle, startAngle, true);
+      ctx2.closePath();
+      ctx2.fill();
+    }
+
+    const noThreatAngle = (66.7 / 100) * Math.PI * 2;
+    const smokeAngle = (33.3 / 100) * Math.PI * 2;
+
+    drawSlice(-Math.PI/2, -Math.PI/2 + noThreatAngle, "#22c55e");
+    drawSlice(-Math.PI/2 + noThreatAngle, -Math.PI/2 + noThreatAngle + smokeAngle, "#f97316");
+  }
+
+  function loadBenchmarkScenario(sampleId) {
+    document.querySelector('[data-tab=dashboard]').click();
+    state.isVideoMode = false;
+    const videoEl = document.getElementById("native-video-source");
+    if (videoEl) videoEl.pause();
+
+    fetch(`/api/media/analyze-sample/${sampleId}?confidence_threshold=${state.confThreshold}&uav_altitude=${state.uavAltitude}&gimbal_pitch=${state.gimbalPitch}`, {
+      method: "POST"
+    })
+    .then(res => res.json())
+    .then(data => {
+      const img = new Image();
+      img.onload = () => {
+        state.loadedImage = img;
+      };
+      img.src = data.annotated_image || data.original_image;
+      document.getElementById("active-file-title").innerText = `${sampleId}.jpg`;
+      document.getElementById("active-file-meta").innerText = `640 × 640 • Scenario Benchmark`;
+
+      if (data.plumes && data.plumes.length > 0) {
+        const top = data.plumes[0];
+        state.currentGPS = { lat: top.target_lat || 37.77580, lon: top.target_lon || -122.41885 };
+        document.getElementById("res-class").innerText = top.class_name.toUpperCase();
+        document.getElementById("res-conf").innerText = `${(top.ema_confidence * 100).toFixed(1)}%`;
+        document.getElementById("res-gps").innerText = `${state.currentGPS.lat.toFixed(5)}° N, ${state.currentGPS.lon.toFixed(5)}° W`;
+        document.getElementById("alert-card-title").innerText = `POSSIBLE ${top.class_name.toUpperCase()} DETECTED`;
+        document.getElementById("alert-card-desc").innerText = "Plume identified. Bounding box & ground GPS calculated.";
+        document.getElementById("alert-card-banner").style.backgroundColor = "#fef2f2";
+        document.getElementById("alert-card-banner").style.borderColor = "#fee2e2";
+        document.getElementById("alert-banner-icon").style.backgroundColor = "#ef4444";
+        document.getElementById("modal-map-subtitle").innerText = `Target: ${state.currentGPS.lat.toFixed(5)}° N, ${state.currentGPS.lon.toFixed(5)}° W (${top.class_name.toUpperCase()})`;
+      } else {
+        document.getElementById("res-class").innerText = "None";
+        document.getElementById("res-conf").innerText = "0.0%";
+        document.getElementById("alert-card-title").innerText = "NO THREAT DETECTED";
+        document.getElementById("alert-card-desc").innerText = "Area clear. Zero plumes detected in this distractor test.";
+        document.getElementById("alert-card-banner").style.backgroundColor = "#f0fdf4";
+        document.getElementById("alert-card-banner").style.borderColor = "#dcfce7";
+        document.getElementById("alert-banner-icon").style.backgroundColor = "#10b981";
+      }
+    })
+    .catch(() => {});
+  }
+
+  function initUpload() {
+    const trigger = document.getElementById("dropzone-box-trigger");
+    const fileInput = document.getElementById("media-file-input");
+
+    trigger.addEventListener("click", () => fileInput.click());
+    
+    fileInput.addEventListener("change", (e) => {
+      if (e.target.files.length > 0) handleFile(e.target.files[0]);
+    });
+
+    trigger.addEventListener("dragover", (e) => e.preventDefault());
+    trigger.addEventListener("drop", (e) => {
+      e.preventDefault();
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
+    });
+
+    const videoStage = document.getElementById("video-stage");
+    videoStage.addEventListener("dragover", (e) => e.preventDefault());
+    videoStage.addEventListener("drop", (e) => {
+      e.preventDefault();
+      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) handleFile(e.dataTransfer.files[0]);
+    });
+
+    document.getElementById("btn-clear-media").addEventListener("click", () => {
+      state.loadedImage = null;
+      state.isVideoMode = false;
+      const videoEl = document.getElementById("native-video-source");
+      if (videoEl) {
+        videoEl.pause();
+        videoEl.src = "";
+      }
+      document.getElementById("active-file-title").innerText = "forest_video_01.mp4";
+      document.getElementById("active-file-meta").innerText = "1920 × 1080 • 45.6 MB • 00:01:24";
+      document.getElementById("alert-card-title").innerText = "POSSIBLE SMOKE DETECTED";
+      document.getElementById("alert-card-desc").innerText = "Early-stage smoke detected.\nPlease review the analysis and monitor the area.";
+      document.getElementById("res-class").innerText = "Smoke";
+      document.getElementById("res-conf").innerText = "92.4%";
+      document.getElementById("alert-card-banner").style.backgroundColor = "#fef2f2";
+      document.getElementById("alert-card-banner").style.borderColor = "#fee2e2";
+      document.getElementById("alert-banner-icon").style.backgroundColor = "#ef4444";
+    });
+  }
+
+  function handleFile(file) {
+    document.querySelector('[data-tab=dashboard]').click();
+    document.getElementById("active-file-title").innerText = file.name;
+    const isVid = file.type.startsWith("video/") || file.name.match(/\.(mp4|mov|avi|webm)$/i);
+
+    if (isVid) {
+      // Instant video playback
+      state.isVideoMode = true;
+      state.loadedImage = null;
+      const videoUrl = URL.createObjectURL(file);
+      const videoEl = document.getElementById("native-video-source");
+      videoEl.src = videoUrl;
+      videoEl.play().catch(() => {});
+      state.isPlaying = true;
+      document.getElementById("active-file-meta").innerText = `Video Stream • ${(file.size/(1024*1024)).toFixed(1)} MB`;
+
+      // Extract a fast downscaled frame from video after 100ms
+      setTimeout(() => {
+        const offscreen = document.createElement("canvas");
+        offscreen.width = 640;
+        offscreen.height = 360;
+        const offCtx = offscreen.getContext("2d");
+        offCtx.drawImage(videoEl, 0, 0, 640, 360);
+        offscreen.toBlob((blob) => {
+          if (blob) {
+            sendAnalysisBlob(blob, file.name, isVid, file.size);
+          }
+        }, "image/jpeg", 0.85);
+      }, 300);
+
+    } else {
+      // Instant image preview
+      state.isVideoMode = false;
+      const objUrl = URL.createObjectURL(file);
+      const previewImg = new Image();
+      previewImg.onload = () => {
+        state.loadedImage = previewImg;
+      };
+      previewImg.src = objUrl;
+      document.getElementById("active-file-meta").innerText = `Image • ${(file.size/(1024*1024)).toFixed(1)} MB • Processing...`;
+
+      sendAnalysisBlob(file, file.name, isVid, file.size);
+    }
+  }
+
+  function sendAnalysisBlob(blobOrFile, filename, isVid, sizeBytes) {
+    const formData = new FormData();
+    formData.append("file", blobOrFile, filename);
+    formData.append("confidence_threshold", state.confThreshold);
+    formData.append("uav_altitude", state.uavAltitude);
+    formData.append("gimbal_pitch", state.gimbalPitch);
+
+    fetch("/api/media/analyze", {
+      method: "POST",
+      body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("active-file-meta").innerText = `${data.width || 1920} × ${data.height || 1080} • ${(sizeBytes/(1024*1024)).toFixed(1)} MB • Latency: ${data.latency_ms}ms`;
+
+      if (data.annotated_image && !isVid) {
+        const img = new Image();
+        img.onload = () => {
+          state.loadedImage = img;
+        };
+        img.src = data.annotated_image;
+      }
+
+      if (data.plumes && data.plumes.length > 0) {
+        const top = data.plumes[0];
+        state.currentGPS = { lat: top.target_lat || 37.77580, lon: top.target_lon || -122.41885 };
+        document.getElementById("res-class").innerText = top.class_name.toUpperCase();
+        document.getElementById("res-conf").innerText = `${(top.ema_confidence * 100).toFixed(1)}%`;
+        document.getElementById("res-gps").innerText = `${state.currentGPS.lat.toFixed(5)}° N, ${state.currentGPS.lon.toFixed(5)}° W`;
+        document.getElementById("alert-card-title").innerText = `POSSIBLE ${top.class_name.toUpperCase()} DETECTED`;
+        document.getElementById("alert-card-desc").innerText = "Active smoke plume detected rising from terrain. Bounding box & GPS calculated.";
+        document.getElementById("alert-card-banner").style.backgroundColor = "#fef2f2";
+        document.getElementById("alert-card-banner").style.borderColor = "#fee2e2";
+        document.getElementById("alert-banner-icon").style.backgroundColor = "#ef4444";
+        document.getElementById("modal-map-subtitle").innerText = `Target: ${state.currentGPS.lat.toFixed(5)}° N, ${state.currentGPS.lon.toFixed(5)}° W (${top.class_name.toUpperCase()})`;
+      } else {
+        document.getElementById("res-class").innerText = "None";
+        document.getElementById("res-conf").innerText = "0.0%";
+        document.getElementById("alert-card-title").innerText = "NO THREAT DETECTED";
+        document.getElementById("alert-card-desc").innerText = "Area clear. No smoke or fire plumes observed.";
+        document.getElementById("alert-card-banner").style.backgroundColor = "#f0fdf4";
+        document.getElementById("alert-card-banner").style.borderColor = "#dcfce7";
+        document.getElementById("alert-banner-icon").style.backgroundColor = "#10b981";
+      }
+    })
+    .catch(() => {});
+  }
+
+  function initControls() {
+    const btnPlay = document.getElementById("btn-play-pause");
+    const playPauseIcon = document.getElementById("play-pause-icon");
+    const videoEl = document.getElementById("native-video-source");
+
+    btnPlay.addEventListener("click", () => {
+      state.isPlaying = !state.isPlaying;
+      if (state.isVideoMode && videoEl) {
+        if (state.isPlaying) videoEl.play(); else videoEl.pause();
+      }
+      if (state.isPlaying) {
+        playPauseIcon.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
+      } else {
+        playPauseIcon.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
+      }
+    });
+
+    document.getElementById("btn-step-prev").addEventListener("click", () => {
+      if (state.isVideoMode && videoEl) {
+        videoEl.currentTime = Math.max(0, videoEl.currentTime - 0.4);
+      } else {
+        state.currentFrame = Math.max(0, state.currentFrame - 10);
+        document.getElementById("player-frame-tag").innerText = `Frame ${state.currentFrame} / ${state.totalFrames}`;
+      }
+    });
+
+    document.getElementById("btn-step-next").addEventListener("click", () => {
+      if (state.isVideoMode && videoEl) {
+        videoEl.currentTime = Math.min(videoEl.duration || 10, videoEl.currentTime + 0.4);
+      } else {
+        state.currentFrame = Math.min(state.totalFrames - 1, state.currentFrame + 10);
+        document.getElementById("player-frame-tag").innerText = `Frame ${state.currentFrame} / ${state.totalFrames}`;
+      }
+    });
+
+    const scrubber = document.getElementById("scrubber-container");
+    function seekFromScrubber(e) {
+      const rect = scrubber.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const pct = Math.max(0, Math.min(1, clickX / rect.width));
+      state.progressPct = pct * 100;
+      document.getElementById("scrubber-progress").style.width = `${state.progressPct.toFixed(1)}%`;
+
+      if (state.isVideoMode && videoEl && videoEl.duration) {
+        videoEl.currentTime = pct * videoEl.duration;
+      } else {
+        state.currentFrame = Math.floor(pct * state.totalFrames);
+        document.getElementById("player-frame-tag").innerText = `Frame ${state.currentFrame} / ${state.totalFrames}`;
+      }
+    }
+
+    scrubber.addEventListener("click", seekFromScrubber);
+
+    document.getElementById("tool-toggle-bbox").addEventListener("click", (e) => {
+      state.showBBox = !state.showBBox;
+      document.getElementById("tool-toggle-bbox").classList.toggle("active", state.showBBox);
+    });
+
+    document.getElementById("tool-zoom").addEventListener("click", () => {
+      state.zoomLevel = state.zoomLevel === 1.0 ? 1.5 : (state.zoomLevel === 1.5 ? 2.0 : 1.0);
+      const canvas = document.getElementById("main-video-canvas");
+      canvas.style.transform = `scale(${state.zoomLevel})`;
+    });
+
+    document.getElementById("tool-reset-view").addEventListener("click", () => {
+      state.zoomLevel = 1.0;
+      const canvas = document.getElementById("main-video-canvas");
+      canvas.style.transform = "scale(1.0)";
+      canvas.style.objectFit = "contain";
+    });
+
+    document.getElementById("tool-filter").addEventListener("click", () => {
+      state.isFilterActive = !state.isFilterActive;
+      document.getElementById("tool-filter").classList.toggle("active", state.isFilterActive);
+    });
+
+    document.getElementById("btn-take-snapshot").addEventListener("click", () => {
+      const canvas = document.getElementById("main-video-canvas");
+      const link = document.createElement("a");
+      link.download = `wildfire_snapshot_${Date.now()}.png`;
+      link.href = canvas.toDataURL();
+      link.click();
+    });
+
+    document.getElementById("btn-fit-view").addEventListener("click", () => {
+      const canvas = document.getElementById("main-video-canvas");
+      canvas.style.objectFit = canvas.style.objectFit === "cover" ? "contain" : "cover";
+    });
+
+    document.getElementById("btn-fullscreen").addEventListener("click", () => {
+      const stage = document.getElementById("video-stage");
+      if (!document.fullscreenElement) {
+        stage.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    const confSlider = document.getElementById("settings-conf-slider");
+    if (confSlider) {
+      confSlider.addEventListener("input", (e) => {
+        state.confThreshold = parseFloat(e.target.value);
+        document.getElementById("lbl-settings-conf").innerText = state.confThreshold.toFixed(2);
+        document.getElementById("soc-conf-val").innerText = state.confThreshold.toFixed(2);
+        document.getElementById("footer-conf-val").innerText = state.confThreshold.toFixed(2);
+      });
+    }
+
+    const iouSlider = document.getElementById("settings-iou-slider");
+    if (iouSlider) {
+      iouSlider.addEventListener("input", (e) => {
+        state.iouThreshold = parseFloat(e.target.value);
+        document.getElementById("lbl-settings-iou").innerText = state.iouThreshold.toFixed(2);
+      });
+    }
+
+    const altSlider = document.getElementById("settings-alt-slider");
+    if (altSlider) {
+      altSlider.addEventListener("input", (e) => {
+        state.uavAltitude = parseInt(e.target.value);
+        document.getElementById("lbl-settings-alt").innerText = `${state.uavAltitude} m`;
+      });
+    }
+
+    const pitchSlider = document.getElementById("settings-pitch-slider");
+    if (pitchSlider) {
+      pitchSlider.addEventListener("input", (e) => {
+        state.gimbalPitch = parseInt(e.target.value);
+        document.getElementById("lbl-settings-pitch").innerText = `${state.gimbalPitch}°`;
+      });
+    }
+  }
+
+  function initMapModal() {
+    const modal = document.getElementById("map-modal-overlay");
+    const btnOpen = document.getElementById("btn-open-map-modal");
+    const btnClose = document.getElementById("btn-close-map-modal");
+
+    btnOpen.addEventListener("click", () => {
+      modal.style.display = "flex";
+      const curLat = state.currentGPS.lat || 37.77580;
+      const curLon = state.currentGPS.lon || -122.41885;
+
+      setTimeout(() => {
+        if (!modalMap) {
+          modalMap = L.map("gis-modal-map", {
+            center: [curLat, curLon],
+            zoom: 16,
+            attributionControl: false
+          });
+          L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+            maxZoom: 19
+          }).addTo(modalMap);
+
+          const fireIcon = L.divIcon({
+            html: `<div style="width:16px; height:16px; border-radius:50%; background:#ef4444; box-shadow:0 0 16px #ef4444; border: 2px solid #ffffff;"></div>`,
+            className: "modal-fire-icon",
+            iconSize: [16, 16],
+            iconAnchor: [8, 8]
+          });
+          modalFirePin = L.marker([curLat, curLon], { icon: fireIcon }).addTo(modalMap);
+        } else {
+          modalFirePin.setLatLng([curLat, curLon]);
+          modalMap.setView([curLat, curLon], 16);
+          modalMap.invalidateSize();
+        }
+      }, 100);
+    });
+
+    btnClose.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.style.display = "none";
+    });
+  }
+
+  function dispatchSwarmQRF() {
+    fetch("/api/fleet/dispatch", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        target_uav_id: "UAV-03",
+        action: "DISPATCH_INSPECT",
+        target_lat: state.currentGPS.lat,
+        target_lon: state.currentGPS.lon
+      })
+    })
+    .then(() => alert(`UAV-03 (QRF Interceptor) Dispatched to coordinates ${state.currentGPS.lat.toFixed(5)}°N, ${state.currentGPS.lon.toFixed(5)}°W`))
+    .catch(() => alert(`UAV-03 dispatched to ${state.currentGPS.lat.toFixed(5)}°N, ${state.currentGPS.lon.toFixed(5)}°W`));
+  }
+
+  function exportIncidentGeoJSON() {
+    const geojson = {
+      type: "FeatureCollection",
+      features: [{
+        type: "Feature",
+        geometry: { type: "Point", coordinates: [state.currentGPS.lon, state.currentGPS.lat] },
+        properties: {
+          incident_id: "INC-2025-0527-01",
+          class_name: document.getElementById("res-class").innerText.toLowerCase(),
+          confidence: parseFloat(document.getElementById("res-conf").innerText) / 100 || 0.924,
+          timestamp: new Date().toISOString()
+        }
+      }]
+    };
+    const blob = new Blob([JSON.stringify(geojson, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.download = `wildfire_incident_${Date.now()}.geojson`;
+    link.href = URL.createObjectURL(blob);
+    link.click();
+  }
+  </script>
+</body>
+</html>

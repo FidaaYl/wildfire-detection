@@ -1,0 +1,3152 @@
+[
+  {
+    "timestamp_ms": 2354,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2354,
+      "lat": 377749009,
+      "lon": -1224194006,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 0,
+      "vy": 80,
+      "vz": 0,
+      "hdg": 0
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2354,
+      "roll": 0.0,
+      "pitch": -0.0209,
+      "yaw": 0.0,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 3.12,
+      "groundspeed": 0.6,
+      "heading": 0,
+      "throttle": 20,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25200,
+      "current_battery": 1526,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.0
+    },
+    "human_readable": {
+      "latitude": 37.77490096089644,
+      "longitude": -122.41940060271675,
+      "altitude_m": 100.0,
+      "heading_deg": 0.0,
+      "battery_pct": 99.98586952215848,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2386,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2386,
+      "lat": 377749033,
+      "lon": -1224194012,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 0,
+      "vy": 160,
+      "vz": 0,
+      "hdg": 0
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2386,
+      "roll": 0.0,
+      "pitch": -0.0419,
+      "yaw": 0.0001,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 3.8,
+      "groundspeed": 1.36,
+      "heading": 0,
+      "throttle": 21,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25200,
+      "current_battery": 1569,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.01
+    },
+    "human_readable": {
+      "latitude": 37.77490335909076,
+      "longitude": -122.41940120253983,
+      "altitude_m": 100.0,
+      "heading_deg": 0.006078435495169288,
+      "battery_pct": 99.97133276703958,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2415,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2415,
+      "lat": 377749071,
+      "lon": -1224194017,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 0,
+      "vy": 240,
+      "vz": 0,
+      "hdg": 1
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2415,
+      "roll": 0.0001,
+      "pitch": -0.0628,
+      "yaw": 0.0002,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 4.53,
+      "groundspeed": 2.15,
+      "heading": 0,
+      "throttle": 25,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25200,
+      "current_battery": 1620,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.01
+    },
+    "human_readable": {
+      "latitude": 37.77490719458295,
+      "longitude": -122.41940179948007,
+      "altitude_m": 100.0,
+      "heading_deg": 0.012134168352304187,
+      "battery_pct": 99.95632595549554,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2445,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2445,
+      "lat": 377749124,
+      "lon": -1224194023,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 0,
+      "vy": 320,
+      "vz": 0,
+      "hdg": 1
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2445,
+      "roll": 0.0001,
+      "pitch": -0.0838,
+      "yaw": 0.0003,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 5.27,
+      "groundspeed": 2.95,
+      "heading": 0,
+      "throttle": 29,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25200,
+      "current_battery": 1677,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.02
+    },
+    "human_readable": {
+      "latitude": 37.774912467373035,
+      "longitude": -122.41940239354545,
+      "altitude_m": 100.0,
+      "heading_deg": 0.018173093993141265,
+      "battery_pct": 99.94079377864806,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2475,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2475,
+      "lat": 377749191,
+      "lon": -1224194029,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 0,
+      "vy": 400,
+      "vz": 0,
+      "hdg": 2
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2475,
+      "roll": 0.0001,
+      "pitch": -0.1047,
+      "yaw": 0.0004,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 6.03,
+      "groundspeed": 3.74,
+      "heading": 0,
+      "throttle": 33,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25200,
+      "current_battery": 1739,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.02
+    },
+    "human_readable": {
+      "latitude": 37.77491917746099,
+      "longitude": -122.4194029847412,
+      "altitude_m": 100.0,
+      "heading_deg": 0.02420106351485174,
+      "battery_pct": 99.92468682191074,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2505,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2505,
+      "lat": 377749273,
+      "lon": -1224194035,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 0,
+      "vy": 480,
+      "vz": 0,
+      "hdg": 3
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2505,
+      "roll": 0.0002,
+      "pitch": -0.1257,
+      "yaw": 0.0005,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 6.8,
+      "groundspeed": 4.54,
+      "heading": 0,
+      "throttle": 37,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25200,
+      "current_battery": 1806,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.03
+    },
+    "human_readable": {
+      "latitude": 37.77492732484683,
+      "longitude": -122.41940357306976,
+      "altitude_m": 100.0,
+      "heading_deg": 0.03022390251703655,
+      "battery_pct": 99.90796001643116,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2537,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2537,
+      "lat": 377749369,
+      "lon": -1224194041,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 0,
+      "vy": 560,
+      "vz": 0,
+      "hdg": 3
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2537,
+      "roll": 0.0002,
+      "pitch": -0.1466,
+      "yaw": 0.0006,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 7.58,
+      "groundspeed": 5.34,
+      "heading": 0,
+      "throttle": 42,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25190,
+      "current_battery": 1877,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.04
+    },
+    "human_readable": {
+      "latitude": 37.774936909530545,
+      "longitude": -122.4194041585308,
+      "altitude_m": 100.0,
+      "heading_deg": 0.03624742982890439,
+      "battery_pct": 99.89057164928421,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2568,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2568,
+      "lat": 377749479,
+      "lon": -1224194047,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 0,
+      "vy": 640,
+      "vz": 0,
+      "hdg": 4
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2568,
+      "roll": 0.0002,
+      "pitch": -0.1676,
+      "yaw": 0.0007,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 8.36,
+      "groundspeed": 6.14,
+      "heading": 0,
+      "throttle": 46,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25190,
+      "current_battery": 1953,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.04
+    },
+    "human_readable": {
+      "latitude": 37.77494793151214,
+      "longitude": -122.41940474112121,
+      "altitude_m": 100.0,
+      "heading_deg": 0.0422774762652125,
+      "battery_pct": 99.8724826945446,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2598,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2598,
+      "lat": 377749603,
+      "lon": -1224194053,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 1,
+      "vy": 719,
+      "vz": 0,
+      "hdg": 4
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2598,
+      "roll": 0.0003,
+      "pitch": -0.1885,
+      "yaw": 0.0008,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 9.14,
+      "groundspeed": 6.94,
+      "heading": 0,
+      "throttle": 50,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25190,
+      "current_battery": 2033,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.05
+    },
+    "human_readable": {
+      "latitude": 37.77496039079162,
+      "longitude": -122.41940532083511,
+      "altitude_m": 100.0,
+      "heading_deg": 0.04831990353659421,
+      "battery_pct": 99.85365633944335,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2628,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2628,
+      "lat": 377749742,
+      "lon": -1224194058,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 1,
+      "vy": 799,
+      "vz": 0,
+      "hdg": 5
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2628,
+      "roll": 0.0003,
+      "pitch": -0.2094,
+      "yaw": 0.0009,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 9.93,
+      "groundspeed": 7.74,
+      "heading": 0,
+      "throttle": 55,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25190,
+      "current_battery": 2116,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.05
+    },
+    "human_readable": {
+      "latitude": 37.77497428736898,
+      "longitude": -122.41940589766378,
+      "altitude_m": 100.0,
+      "heading_deg": 0.054380623446036225,
+      "battery_pct": 99.83405763540249,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2658,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2658,
+      "lat": 377749896,
+      "lon": -1224194064,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 1,
+      "vy": 879,
+      "vz": 0,
+      "hdg": 6
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2658,
+      "roll": 0.0003,
+      "pitch": -0.2304,
+      "yaw": 0.0011,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 10.72,
+      "groundspeed": 8.54,
+      "heading": 0,
+      "throttle": 59,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25190,
+      "current_battery": 2203,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.06
+    },
+    "human_readable": {
+      "latitude": 37.77498962124421,
+      "longitude": -122.41940647159568,
+      "altitude_m": 100.0,
+      "heading_deg": 0.06046561750412138,
+      "battery_pct": 99.81365323265503,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2697,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2697,
+      "lat": 377750063,
+      "lon": -1224194070,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 1,
+      "vy": 960,
+      "vz": 0,
+      "hdg": 6
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2697,
+      "roll": 0.0004,
+      "pitch": -0.2513,
+      "yaw": 0.0012,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 11.51,
+      "groundspeed": 9.34,
+      "heading": 0,
+      "throttle": 63,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25190,
+      "current_battery": 2294,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.07
+    },
+    "human_readable": {
+      "latitude": 37.77500639241733,
+      "longitude": -122.41940704261634,
+      "altitude_m": 100.0,
+      "heading_deg": 0.06658095710389489,
+      "battery_pct": 99.79241117298287,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2727,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2727,
+      "lat": 377750246,
+      "lon": -1224194076,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 1,
+      "vy": 1040,
+      "vz": 0,
+      "hdg": 7
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2727,
+      "roll": 0.0004,
+      "pitch": -0.2723,
+      "yaw": 0.0013,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 12.3,
+      "groundspeed": 10.14,
+      "heading": 0,
+      "throttle": 68,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25190,
+      "current_battery": 2387,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.07
+    },
+    "human_readable": {
+      "latitude": 37.77502460088833,
+      "longitude": -122.4194076107084,
+      "altitude_m": 100.0,
+      "heading_deg": 0.07273282440201001,
+      "battery_pct": 99.77030072419822,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2758,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2758,
+      "lat": 377750442,
+      "lon": -1224194081,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 1,
+      "vy": 1120,
+      "vz": 0,
+      "hdg": 7
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2758,
+      "roll": 0.0004,
+      "pitch": -0.2932,
+      "yaw": 0.0014,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.09,
+      "groundspeed": 10.94,
+      "heading": 0,
+      "throttle": 72,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25190,
+      "current_battery": 2484,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.08
+    },
+    "human_readable": {
+      "latitude": 37.7750442466572,
+      "longitude": -122.41940817585144,
+      "altitude_m": 100.0,
+      "heading_deg": 0.0789275340629274,
+      "battery_pct": 99.74729224545081,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2790,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2790,
+      "lat": 377750653,
+      "lon": -1224194087,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 1,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 8
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2790,
+      "roll": 0.0005,
+      "pitch": -0.3142,
+      "yaw": 0.0015,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.88,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25190,
+      "current_battery": 2584,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.09
+    },
+    "human_readable": {
+      "latitude": 37.77506532970014,
+      "longitude": -122.419408738022,
+      "altitude_m": 100.0,
+      "heading_deg": 0.08517155603419724,
+      "battery_pct": 99.72335709143539,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2821,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2821,
+      "lat": 377750864,
+      "lon": -1224194092,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 1,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 9
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2821,
+      "roll": 0.0005,
+      "pitch": -0.3142,
+      "yaw": 0.0016,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.88,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25180,
+      "current_battery": 2585,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.09
+    },
+    "human_readable": {
+      "latitude": 37.77508641273943,
+      "longitude": -122.41940929719344,
+      "altitude_m": 100.0,
+      "heading_deg": 0.09147153903069238,
+      "battery_pct": 99.69942173855179,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2877,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2877,
+      "lat": 377751074,
+      "lon": -1224194098,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 2,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 9
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2877,
+      "roll": 0.0005,
+      "pitch": -0.3142,
+      "yaw": 0.0017,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.88,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25180,
+      "current_battery": 2585,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.1
+    },
+    "human_readable": {
+      "latitude": 37.77510749577477,
+      "longitude": -122.4194098533514,
+      "altitude_m": 100.0,
+      "heading_deg": 0.09780167477055102,
+      "battery_pct": 99.67548618587155,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2906,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2906,
+      "lat": 377751285,
+      "lon": -1224194104,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 2,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 10
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2906,
+      "roll": 0.0006,
+      "pitch": -0.3142,
+      "yaw": 0.0018,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.88,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25180,
+      "current_battery": 2585,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.1
+    },
+    "human_readable": {
+      "latitude": 37.775128578805905,
+      "longitude": -122.41941040648138,
+      "altitude_m": 100.0,
+      "heading_deg": 0.10416225650868682,
+      "battery_pct": 99.65155043245719,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2937,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2937,
+      "lat": 377751496,
+      "lon": -1224194109,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 2,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 11
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2937,
+      "roll": 0.0006,
+      "pitch": -0.3142,
+      "yaw": 0.0019,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.88,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25180,
+      "current_battery": 2585,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.11
+    },
+    "human_readable": {
+      "latitude": 37.77514966183252,
+      "longitude": -122.41941095656875,
+      "altitude_m": 100.0,
+      "heading_deg": 0.11055358181522479,
+      "battery_pct": 99.62761447736224,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2967,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2967,
+      "lat": 377751707,
+      "lon": -1224194115,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 2,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 11
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2967,
+      "roll": 0.0006,
+      "pitch": -0.3142,
+      "yaw": 0.002,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.88,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25180,
+      "current_battery": 2585,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.12
+    },
+    "human_readable": {
+      "latitude": 37.77517074485435,
+      "longitude": -122.41941150359875,
+      "altitude_m": 100.0,
+      "heading_deg": 0.1169759526609937,
+      "battery_pct": 99.60367831963109,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 2998,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 2998,
+      "lat": 377751918,
+      "lon": -1224194120,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 2,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 12
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 2998,
+      "roll": 0.0007,
+      "pitch": -0.3142,
+      "yaw": 0.0022,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.88,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25180,
+      "current_battery": 2585,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.12
+    },
+    "human_readable": {
+      "latitude": 37.77519182787108,
+      "longitude": -122.41941204755643,
+      "altitude_m": 100.0,
+      "heading_deg": 0.12342967550478079,
+      "battery_pct": 99.57974195829868,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3030,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3030,
+      "lat": 377752129,
+      "lon": -1224194125,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 2,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 12
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3030,
+      "roll": 0.0007,
+      "pitch": -0.3142,
+      "yaw": 0.0023,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.88,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25180,
+      "current_battery": 2585,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.13
+    },
+    "human_readable": {
+      "latitude": 37.775212910882416,
+      "longitude": -122.41941258842674,
+      "altitude_m": 100.0,
+      "heading_deg": 0.12991506138297382,
+      "battery_pct": 99.55580539239067,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3060,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3060,
+      "lat": 377752339,
+      "lon": -1224194131,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 2,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 13
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3060,
+      "roll": 0.0007,
+      "pitch": -0.3142,
+      "yaw": 0.0024,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.88,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25170,
+      "current_battery": 2585,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.14
+    },
+    "human_readable": {
+      "latitude": 37.77523399388805,
+      "longitude": -122.41941312619444,
+      "altitude_m": 100.0,
+      "heading_deg": 0.1364324260011358,
+      "battery_pct": 99.53186862092295,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3091,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3091,
+      "lat": 377752550,
+      "lon": -1224194136,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 2,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 14
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3091,
+      "roll": 0.0008,
+      "pitch": -0.3142,
+      "yaw": 0.0025,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.88,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25170,
+      "current_battery": 2585,
+      "battery_remaining": 100
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.14
+    },
+    "human_readable": {
+      "latitude": 37.775255076887674,
+      "longitude": -122.41941366084416,
+      "altitude_m": 100.0,
+      "heading_deg": 0.14298208982842198,
+      "battery_pct": 99.5079316429018,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3120,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3120,
+      "lat": 377752761,
+      "lon": -1224194141,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 3,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 14
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3120,
+      "roll": 0.0008,
+      "pitch": -0.3142,
+      "yaw": 0.0026,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.88,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25170,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.15
+    },
+    "human_readable": {
+      "latitude": 37.77527615988098,
+      "longitude": -122.41941419236036,
+      "altitude_m": 100.0,
+      "heading_deg": 0.14956437819381563,
+      "battery_pct": 99.48399445732355,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3150,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3150,
+      "lat": 377752972,
+      "lon": -1224194147,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 3,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 15
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3150,
+      "roll": 0.0009,
+      "pitch": -0.3142,
+      "yaw": 0.0027,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.88,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25170,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.16
+    },
+    "human_readable": {
+      "latitude": 37.775297242867644,
+      "longitude": -122.41941472072737,
+      "altitude_m": 100.0,
+      "heading_deg": 0.1561796213852631,
+      "battery_pct": 99.46005706317449,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3183,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3183,
+      "lat": 377753183,
+      "lon": -1224194152,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 3,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 16
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3183,
+      "roll": 0.0009,
+      "pitch": -0.3142,
+      "yaw": 0.0028,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25170,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.16
+    },
+    "human_readable": {
+      "latitude": 37.77531832584734,
+      "longitude": -122.41941524592934,
+      "altitude_m": 100.0,
+      "heading_deg": 0.1628281547511392,
+      "battery_pct": 99.43611945943081,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3213,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3213,
+      "lat": 377753394,
+      "lon": -1224194157,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 3,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 16
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3213,
+      "roll": 0.0009,
+      "pitch": -0.3142,
+      "yaw": 0.003,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25170,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.17
+    },
+    "human_readable": {
+      "latitude": 37.77533940881974,
+      "longitude": -122.41941576795026,
+      "altitude_m": 100.0,
+      "heading_deg": 0.16951031880421397,
+      "battery_pct": 99.41218164505825,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3243,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3243,
+      "lat": 377753604,
+      "lon": -1224194162,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 3,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 17
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3243,
+      "roll": 0.001,
+      "pitch": -0.3142,
+      "yaw": 0.0031,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25170,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.18
+    },
+    "human_readable": {
+      "latitude": 37.77536049178452,
+      "longitude": -122.41941628677394,
+      "altitude_m": 100.0,
+      "heading_deg": 0.17622645932868863,
+      "battery_pct": 99.3882436190121,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3274,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3274,
+      "lat": 377753815,
+      "lon": -1224194168,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 3,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 18
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3274,
+      "roll": 0.001,
+      "pitch": -0.3142,
+      "yaw": 0.0032,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25170,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.18
+    },
+    "human_readable": {
+      "latitude": 37.77538157474134,
+      "longitude": -122.41941680238406,
+      "altitude_m": 100.0,
+      "heading_deg": 0.18297692748950567,
+      "battery_pct": 99.36430538023696,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3304,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3304,
+      "lat": 377754026,
+      "lon": -1224194173,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 3,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 18
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3304,
+      "roll": 0.001,
+      "pitch": -0.3142,
+      "yaw": 0.0033,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25160,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.19
+    },
+    "human_readable": {
+      "latitude": 37.77540265768985,
+      "longitude": -122.4194173147641,
+      "altitude_m": 100.0,
+      "heading_deg": 0.18976207994501237,
+      "battery_pct": 99.34036692766665,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3336,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3336,
+      "lat": 377754237,
+      "lon": -1224194178,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 4,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 19
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3336,
+      "roll": 0.0011,
+      "pitch": -0.3142,
+      "yaw": 0.0034,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25160,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.2
+    },
+    "human_readable": {
+      "latitude": 37.77542374062971,
+      "longitude": -122.41941782389739,
+      "altitude_m": 100.0,
+      "heading_deg": 0.19658227896223934,
+      "battery_pct": 99.31642826022394,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3367,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3367,
+      "lat": 377754448,
+      "lon": -1224194183,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 4,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 20
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3367,
+      "roll": 0.0011,
+      "pitch": -0.3142,
+      "yaw": 0.0036,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25160,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.2
+    },
+    "human_readable": {
+      "latitude": 37.77544482356057,
+      "longitude": -122.41941832976705,
+      "altitude_m": 100.0,
+      "heading_deg": 0.203437892535419,
+      "battery_pct": 99.29248937682044,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3397,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3397,
+      "lat": 377754659,
+      "lon": -1224194188,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 4,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 21
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3397,
+      "roll": 0.0012,
+      "pitch": -0.3142,
+      "yaw": 0.0037,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25160,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.21
+    },
+    "human_readable": {
+      "latitude": 37.77546590648206,
+      "longitude": -122.41941883235606,
+      "altitude_m": 100.0,
+      "heading_deg": 0.2103292945075168,
+      "battery_pct": 99.26855027635644,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3427,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3427,
+      "lat": 377754869,
+      "lon": -1224194193,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 4,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 21
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3427,
+      "roll": 0.0012,
+      "pitch": -0.3142,
+      "yaw": 0.0038,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25160,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.22
+    },
+    "human_readable": {
+      "latitude": 37.775486989393826,
+      "longitude": -122.4194193316472,
+      "altitude_m": 100.0,
+      "heading_deg": 0.2172568646951163,
+      "battery_pct": 99.24461095772071,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3457,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3457,
+      "lat": 377755080,
+      "lon": -1224194198,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 4,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 22
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3457,
+      "roll": 0.0012,
+      "pitch": -0.3142,
+      "yaw": 0.0039,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25160,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.22
+    },
+    "human_readable": {
+      "latitude": 37.775508072295494,
+      "longitude": -122.41941982762307,
+      "altitude_m": 100.0,
+      "heading_deg": 0.22422098901665777,
+      "battery_pct": 99.22067141979022,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3489,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3489,
+      "lat": 377755291,
+      "lon": -1224194203,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 4,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 23
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3489,
+      "roll": 0.0013,
+      "pitch": -0.3142,
+      "yaw": 0.004,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25160,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.23
+    },
+    "human_readable": {
+      "latitude": 37.775529155186696,
+      "longitude": -122.41942032026608,
+      "altitude_m": 100.0,
+      "heading_deg": 0.23122205962397402,
+      "battery_pct": 99.19673166143016,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3519,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3519,
+      "lat": 377755502,
+      "lon": -1224194208,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 4,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 23
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3519,
+      "roll": 0.0013,
+      "pitch": -0.3142,
+      "yaw": 0.0042,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25160,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.24
+    },
+    "human_readable": {
+      "latitude": 37.77555023806704,
+      "longitude": -122.41942080955847,
+      "altitude_m": 100.0,
+      "heading_deg": 0.23826047503763448,
+      "battery_pct": 99.17279168149358,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3549,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3549,
+      "lat": 377755713,
+      "lon": -1224194212,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 5,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 24
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3549,
+      "roll": 0.0013,
+      "pitch": -0.3142,
+      "yaw": 0.0043,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25150,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.25
+    },
+    "human_readable": {
+      "latitude": 37.77557132093615,
+      "longitude": -122.41942129548225,
+      "altitude_m": 100.0,
+      "heading_deg": 0.24533664028587054,
+      "battery_pct": 99.14885147882121,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3580,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3580,
+      "lat": 377755924,
+      "lon": -1224194217,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 5,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 25
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3580,
+      "roll": 0.0014,
+      "pitch": -0.3142,
+      "yaw": 0.0044,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25150,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.25
+    },
+    "human_readable": {
+      "latitude": 37.77559240379364,
+      "longitude": -122.41942177801927,
+      "altitude_m": 100.0,
+      "heading_deg": 0.25245096704725256,
+      "battery_pct": 99.12491105224139,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3611,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3611,
+      "lat": 377756134,
+      "lon": -1224194222,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 5,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 25
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3611,
+      "roll": 0.0014,
+      "pitch": -0.3142,
+      "yaw": 0.0045,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25150,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.26
+    },
+    "human_readable": {
+      "latitude": 37.77561348663909,
+      "longitude": -122.41942225715115,
+      "altitude_m": 100.0,
+      "heading_deg": 0.25960387379734584,
+      "battery_pct": 99.10097040056965,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3643,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3643,
+      "lat": 377756345,
+      "lon": -1224194227,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 5,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 26
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3643,
+      "roll": 0.0015,
+      "pitch": -0.3142,
+      "yaw": 0.0047,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25150,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.27
+    },
+    "human_readable": {
+      "latitude": 37.77563456947212,
+      "longitude": -122.41942273285933,
+      "altitude_m": 100.0,
+      "heading_deg": 0.26679578595962994,
+      "battery_pct": 99.07702952260871,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3672,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3672,
+      "lat": 377756556,
+      "lon": -1224194232,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 5,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 27
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3672,
+      "roll": 0.0015,
+      "pitch": -0.3142,
+      "yaw": 0.0048,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25150,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.27
+    },
+    "human_readable": {
+      "latitude": 37.7756556522923,
+      "longitude": -122.41942320512504,
+      "altitude_m": 100.0,
+      "heading_deg": 0.2740271360601696,
+      "battery_pct": 99.05308841714815,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3703,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3703,
+      "lat": 377756767,
+      "lon": -1224194236,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 5,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 28
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3703,
+      "roll": 0.0015,
+      "pitch": -0.3142,
+      "yaw": 0.0049,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25150,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.28
+    },
+    "human_readable": {
+      "latitude": 37.77567673509922,
+      "longitude": -122.41942367392932,
+      "altitude_m": 100.0,
+      "heading_deg": 0.2812983638872879,
+      "battery_pct": 99.02914708296422,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3740,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3740,
+      "lat": 377756978,
+      "lon": -1224194241,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 6,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 28
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3740,
+      "roll": 0.0016,
+      "pitch": -0.3142,
+      "yaw": 0.005,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25150,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.29
+    },
+    "human_readable": {
+      "latitude": 37.775697817892464,
+      "longitude": -122.41942413925292,
+      "altitude_m": 100.0,
+      "heading_deg": 0.28860991665499114,
+      "battery_pct": 99.00520551881962,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3770,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3770,
+      "lat": 377757189,
+      "lon": -1224194246,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 6,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 29
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3770,
+      "roll": 0.0016,
+      "pitch": -0.3142,
+      "yaw": 0.0052,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25140,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.3
+    },
+    "human_readable": {
+      "latitude": 37.775718900671585,
+      "longitude": -122.41942460107649,
+      "altitude_m": 100.0,
+      "heading_deg": 0.29596224917173686,
+      "battery_pct": 98.98126372346326,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3803,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3803,
+      "lat": 377757399,
+      "lon": -1224194250,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 6,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 30
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3803,
+      "roll": 0.0017,
+      "pitch": -0.3142,
+      "yaw": 0.0053,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25140,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.3
+    },
+    "human_readable": {
+      "latitude": 37.77573998343617,
+      "longitude": -122.41942505938036,
+      "altitude_m": 100.0,
+      "heading_deg": 0.3033558240135221,
+      "battery_pct": 98.95732169563004,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3834,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3834,
+      "lat": 377757610,
+      "lon": -1224194255,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 6,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 31
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3834,
+      "roll": 0.0017,
+      "pitch": -0.3142,
+      "yaw": 0.0054,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25140,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.31
+    },
+    "human_readable": {
+      "latitude": 37.775761066185744,
+      "longitude": -122.41942551414469,
+      "altitude_m": 100.0,
+      "heading_deg": 0.3107911117020308,
+      "battery_pct": 98.93337943404063,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3866,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3866,
+      "lat": 377757821,
+      "lon": -1224194259,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 6,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 31
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3866,
+      "roll": 0.0017,
+      "pitch": -0.3142,
+      "yaw": 0.0056,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25140,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.32
+    },
+    "human_readable": {
+      "latitude": 37.77578214891988,
+      "longitude": -122.41942596534939,
+      "altitude_m": 100.0,
+      "heading_deg": 0.3182685908884082,
+      "battery_pct": 98.90943693740114,
+      "mode": "PATROL_GRID"
+    }
+  },
+  {
+    "timestamp_ms": 3897,
+    "uav_id": "UAV-01",
+    "heartbeat": {
+      "msg_type": "HEARTBEAT",
+      "system_id": 1,
+      "type": 2,
+      "autopilot": 12,
+      "system_status": 4,
+      "custom_mode": "PATROL_GRID"
+    },
+    "global_position": {
+      "msg_type": "GLOBAL_POSITION_INT",
+      "time_boot_ms": 3897,
+      "lat": 377758032,
+      "lon": -1224194264,
+      "alt": 100000,
+      "relative_alt": 100000,
+      "vx": 6,
+      "vy": 1199,
+      "vz": 0,
+      "hdg": 32
+    },
+    "attitude": {
+      "msg_type": "ATTITUDE",
+      "time_boot_ms": 3897,
+      "roll": 0.0018,
+      "pitch": -0.3142,
+      "yaw": 0.0057,
+      "rollspeed": 0.0,
+      "pitchspeed": 0.0,
+      "yawspeed": 0.0
+    },
+    "vfr_hud": {
+      "msg_type": "VFR_HUD",
+      "airspeed": 13.89,
+      "groundspeed": 11.74,
+      "heading": 0,
+      "throttle": 77,
+      "alt": 100.0,
+      "climb": 0.0
+    },
+    "sys_status": {
+      "msg_type": "SYS_STATUS",
+      "voltage_battery": 25140,
+      "current_battery": 2585,
+      "battery_remaining": 99
+    },
+    "gimbal": {
+      "msg_type": "MOUNT_ORIENTATION",
+      "pitch": -45.0,
+      "roll": 0.0,
+      "yaw_absolute": 0.33
+    },
+    "human_readable": {
+      "latitude": 37.775803231638115,
+      "longitude": -122.41942641297416,
+      "altitude_m": 100.0,
+      "heading_deg": 0.3257887485414699,
+      "battery_pct": 98.88549420440299,
+      "mode": "PATROL_GRID"
+    }
+  }
+]

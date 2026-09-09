@@ -1,0 +1,33 @@
+﻿# Python virtual environment
+.venv/
+env/
+venv/
+ENV/
+.env
+
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+*$py.class
+.cache/
+.temp/
+
+# Large datasets & raw data (use scripts/01_download_dataset.py to download)
+data/
+
+# Training run logs & checkpoints
+runs/
+benchmark_results/
+
+# Distribution & builds
+dist/
+build/
+*.egg-info/
+
+# System and IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

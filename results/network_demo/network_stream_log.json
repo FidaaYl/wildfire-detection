@@ -1,0 +1,642 @@
+[
+  {
+    "step": 0,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 0.0,
+      "lat": 37.774901,
+      "lon": -122.419401,
+      "alt_m": 100.0,
+      "heading": 0.0,
+      "speed_ms": 0.6,
+      "battery_pct": 100.0,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 1
+  },
+  {
+    "step": 1,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 0.2,
+      "lat": 37.774903,
+      "lon": -122.419401,
+      "alt_m": 100.0,
+      "heading": 0.0,
+      "speed_ms": 1.4,
+      "battery_pct": 100.0,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 2
+  },
+  {
+    "step": 2,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 0.4,
+      "lat": 37.774907,
+      "lon": -122.419402,
+      "alt_m": 100.0,
+      "heading": 0.0,
+      "speed_ms": 2.2,
+      "battery_pct": 100.0,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 3
+  },
+  {
+    "step": 3,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 0.6,
+      "lat": 37.774912,
+      "lon": -122.419402,
+      "alt_m": 100.0,
+      "heading": 0.0,
+      "speed_ms": 2.9,
+      "battery_pct": 99.9,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 4
+  },
+  {
+    "step": 4,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 0.8,
+      "lat": 37.774919,
+      "lon": -122.419403,
+      "alt_m": 100.0,
+      "heading": 0.0,
+      "speed_ms": 3.7,
+      "battery_pct": 99.9,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 5
+  },
+  {
+    "step": 5,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 1.0,
+      "lat": 37.774927,
+      "lon": -122.419404,
+      "alt_m": 100.0,
+      "heading": 0.0,
+      "speed_ms": 4.5,
+      "battery_pct": 99.9,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 6
+  },
+  {
+    "step": 6,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 1.2,
+      "lat": 37.774937,
+      "lon": -122.419404,
+      "alt_m": 100.0,
+      "heading": 0.0,
+      "speed_ms": 5.3,
+      "battery_pct": 99.9,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 7
+  },
+  {
+    "step": 7,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 1.4,
+      "lat": 37.774948,
+      "lon": -122.419405,
+      "alt_m": 100.0,
+      "heading": 0.1,
+      "speed_ms": 6.1,
+      "battery_pct": 99.9,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 8
+  },
+  {
+    "step": 8,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 1.6,
+      "lat": 37.77496,
+      "lon": -122.419405,
+      "alt_m": 100.0,
+      "heading": 0.1,
+      "speed_ms": 6.9,
+      "battery_pct": 99.9,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 9
+  },
+  {
+    "step": 9,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 1.8,
+      "lat": 37.774974,
+      "lon": -122.419406,
+      "alt_m": 100.0,
+      "heading": 0.1,
+      "speed_ms": 7.7,
+      "battery_pct": 99.8,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 10
+  },
+  {
+    "step": 10,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 2.0,
+      "lat": 37.77499,
+      "lon": -122.419406,
+      "alt_m": 100.0,
+      "heading": 0.1,
+      "speed_ms": 8.5,
+      "battery_pct": 99.8,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 11
+  },
+  {
+    "step": 11,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 2.2,
+      "lat": 37.775006,
+      "lon": -122.419407,
+      "alt_m": 100.0,
+      "heading": 0.1,
+      "speed_ms": 9.3,
+      "battery_pct": 99.8,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 12
+  },
+  {
+    "step": 12,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 2.4,
+      "lat": 37.775025,
+      "lon": -122.419408,
+      "alt_m": 100.0,
+      "heading": 0.1,
+      "speed_ms": 10.1,
+      "battery_pct": 99.8,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 13
+  },
+  {
+    "step": 13,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 2.6,
+      "lat": 37.775044,
+      "lon": -122.419408,
+      "alt_m": 100.0,
+      "heading": 0.1,
+      "speed_ms": 10.9,
+      "battery_pct": 99.8,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 14
+  },
+  {
+    "step": 14,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 2.8,
+      "lat": 37.775065,
+      "lon": -122.419409,
+      "alt_m": 100.0,
+      "heading": 0.1,
+      "speed_ms": 11.7,
+      "battery_pct": 99.7,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 15
+  },
+  {
+    "step": 15,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 3.0,
+      "lat": 37.775086,
+      "lon": -122.419409,
+      "alt_m": 100.0,
+      "heading": 0.1,
+      "speed_ms": 11.7,
+      "battery_pct": 99.7,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 16
+  },
+  {
+    "step": 16,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 3.2,
+      "lat": 37.775107,
+      "lon": -122.41941,
+      "alt_m": 100.0,
+      "heading": 0.1,
+      "speed_ms": 11.7,
+      "battery_pct": 99.7,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 17
+  },
+  {
+    "step": 17,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 3.4,
+      "lat": 37.775129,
+      "lon": -122.41941,
+      "alt_m": 100.0,
+      "heading": 0.1,
+      "speed_ms": 11.7,
+      "battery_pct": 99.7,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 18
+  },
+  {
+    "step": 18,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 3.6,
+      "lat": 37.77515,
+      "lon": -122.419411,
+      "alt_m": 100.0,
+      "heading": 0.1,
+      "speed_ms": 11.7,
+      "battery_pct": 99.7,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 19
+  },
+  {
+    "step": 19,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 3.8,
+      "lat": 37.775171,
+      "lon": -122.419411,
+      "alt_m": 100.0,
+      "heading": 0.1,
+      "speed_ms": 11.7,
+      "battery_pct": 99.6,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 20
+  },
+  {
+    "step": 20,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 4.0,
+      "lat": 37.775192,
+      "lon": -122.419412,
+      "alt_m": 100.0,
+      "heading": 0.2,
+      "speed_ms": 11.7,
+      "battery_pct": 99.6,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 21
+  },
+  {
+    "step": 21,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 4.2,
+      "lat": 37.775213,
+      "lon": -122.419412,
+      "alt_m": 100.0,
+      "heading": 0.2,
+      "speed_ms": 11.7,
+      "battery_pct": 99.6,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 22
+  },
+  {
+    "step": 22,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 4.4,
+      "lat": 37.775234,
+      "lon": -122.419413,
+      "alt_m": 100.0,
+      "heading": 0.2,
+      "speed_ms": 11.7,
+      "battery_pct": 99.6,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 23
+  },
+  {
+    "step": 23,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 4.6,
+      "lat": 37.775255,
+      "lon": -122.419413,
+      "alt_m": 100.0,
+      "heading": 0.2,
+      "speed_ms": 11.7,
+      "battery_pct": 99.6,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 24
+  },
+  {
+    "step": 24,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 4.8,
+      "lat": 37.775276,
+      "lon": -122.419414,
+      "alt_m": 100.0,
+      "heading": 0.2,
+      "speed_ms": 11.7,
+      "battery_pct": 99.5,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 25
+  },
+  {
+    "step": 25,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 5.0,
+      "lat": 37.775297,
+      "lon": -122.419414,
+      "alt_m": 100.0,
+      "heading": 0.2,
+      "speed_ms": 11.7,
+      "battery_pct": 99.5,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 26
+  },
+  {
+    "step": 26,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 5.2,
+      "lat": 37.775318,
+      "lon": -122.419415,
+      "alt_m": 100.0,
+      "heading": 0.2,
+      "speed_ms": 11.7,
+      "battery_pct": 99.5,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 27
+  },
+  {
+    "step": 27,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 5.4,
+      "lat": 37.775339,
+      "lon": -122.419415,
+      "alt_m": 100.0,
+      "heading": 0.2,
+      "speed_ms": 11.7,
+      "battery_pct": 99.5,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 28
+  },
+  {
+    "step": 28,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 5.6,
+      "lat": 37.77536,
+      "lon": -122.419416,
+      "alt_m": 100.0,
+      "heading": 0.2,
+      "speed_ms": 11.7,
+      "battery_pct": 99.5,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 29
+  },
+  {
+    "step": 29,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 5.8,
+      "lat": 37.775382,
+      "lon": -122.419416,
+      "alt_m": 100.0,
+      "heading": 0.2,
+      "speed_ms": 11.7,
+      "battery_pct": 99.4,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 30
+  },
+  {
+    "step": 30,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 6.0,
+      "lat": 37.775403,
+      "lon": -122.419417,
+      "alt_m": 100.0,
+      "heading": 0.2,
+      "speed_ms": 11.7,
+      "battery_pct": 99.4,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 31
+  },
+  {
+    "step": 31,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 6.2,
+      "lat": 37.775424,
+      "lon": -122.419417,
+      "alt_m": 100.0,
+      "heading": 0.2,
+      "speed_ms": 11.7,
+      "battery_pct": 99.4,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 32
+  },
+  {
+    "step": 32,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 6.4,
+      "lat": 37.775445,
+      "lon": -122.419418,
+      "alt_m": 100.0,
+      "heading": 0.3,
+      "speed_ms": 11.7,
+      "battery_pct": 99.4,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 33
+  },
+  {
+    "step": 33,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 6.6,
+      "lat": 37.775466,
+      "lon": -122.419418,
+      "alt_m": 100.0,
+      "heading": 0.3,
+      "speed_ms": 11.7,
+      "battery_pct": 99.4,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 34
+  },
+  {
+    "step": 34,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 6.8,
+      "lat": 37.775487,
+      "lon": -122.419419,
+      "alt_m": 100.0,
+      "heading": 0.3,
+      "speed_ms": 11.7,
+      "battery_pct": 99.3,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 35
+  },
+  {
+    "step": 35,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 7.0,
+      "lat": 37.775508,
+      "lon": -122.419419,
+      "alt_m": 100.0,
+      "heading": 0.3,
+      "speed_ms": 11.7,
+      "battery_pct": 99.3,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 36
+  },
+  {
+    "step": 36,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 7.2,
+      "lat": 37.775529,
+      "lon": -122.41942,
+      "alt_m": 100.0,
+      "heading": 0.3,
+      "speed_ms": 11.7,
+      "battery_pct": 99.3,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 37
+  },
+  {
+    "step": 37,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 7.4,
+      "lat": 37.77555,
+      "lon": -122.41942,
+      "alt_m": 100.0,
+      "heading": 0.3,
+      "speed_ms": 11.7,
+      "battery_pct": 99.3,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 38
+  },
+  {
+    "step": 38,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 7.6,
+      "lat": 37.775571,
+      "lon": -122.419421,
+      "alt_m": 100.0,
+      "heading": 0.3,
+      "speed_ms": 11.7,
+      "battery_pct": 99.3,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 39
+  },
+  {
+    "step": 39,
+    "telemetry": {
+      "uav_id": "UAV-01",
+      "timestamp": 7.8,
+      "lat": 37.775592,
+      "lon": -122.419421,
+      "alt_m": 100.0,
+      "heading": 0.3,
+      "speed_ms": 11.7,
+      "battery_pct": 99.2,
+      "mode": "PATROL_GRID"
+    },
+    "ai_state": "NORMAL",
+    "dashboard_events_received": 40
+  }
+]

@@ -1,0 +1,52 @@
+﻿# ==============================================================================
+# Intelligent Early Wildfire Detection - Training Configuration
+# Model: YOLO11n (Transfer learning for edge / UAV deployment)
+# ==============================================================================
+
+model: yolo11n.pt
+task: detect
+data: D:/wildfire-detection/config/wildfire.yaml
+
+# Training Parameters
+epochs: 40                 # Convergence fine-tuning benchmark
+imgsz: 640                 # Standard 640x640 resolution
+batch: 8                   # Tuned for GPU memory stability (2.17 GB VRAM)
+patience: 15               # Early stopping tolerance
+save_period: 5             # Checkpoint saved every 5 epochs
+device: 0                  # CUDA GPU 0 (NVIDIA GTX 1650)
+workers: 2                 # Optimal for Windows DataLoader stability
+
+# Optimizer & Learning Rate
+optimizer: AdamW
+lr0: 0.001
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3.0
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# Loss Component Weights
+box: 7.5
+cls: 0.5
+dfl: 1.5
+
+# Augmentation (Wildfire & smoke specific)
+hsv_h: 0.015
+hsv_s: 0.5
+hsv_v: 0.4
+degrees: 10.0
+translate: 0.1
+scale: 0.5
+fliplr: 0.5
+flipud: 0.0
+mosaic: 1.0
+mixup: 0.15
+
+# Output Paths
+project: D:/wildfire-detection/runs/detect
+name: wildfire_yolo11n
+exist_ok: true
+plots: true
+save: true
+val: true
